@@ -27,6 +27,8 @@ AI Visual How-to는 `Paperlogy 8 ExtraBold`, `Paperlogy 6 SemiBold`, `Paperlogy 
 
 폰트 파일을 저장소에 포함하기 전 재배포 라이선스를 확인한다. 기본 저장소에는 폰트 바이너리를 넣지 않고 설치 확인만 수행한다.
 
+에이전트는 로컬 폰트를 직접 설치하거나 복구하지 않는다. Windows 글꼴 폴더에 파일을 복사하거나, `HKCU/HKLM ...\Fonts` 레지스트리를 편집하거나, name table을 변조하거나, Office 캐시를 삭제·재구성하지 않는다. 설치가 필요하면 공식 배포본과 Windows의 표준 설치 UI를 안내하고 사용자에게 맡긴다. OS 목록과 PowerPoint 목록이 다르면 이를 설치 실패로 단정하지 말고 PowerPoint에서 실제 적용 여부를 별도로 확인한다.
+
 ```powershell
 pwsh -NoProfile -File scripts/check-prerequisites.ps1
 ```

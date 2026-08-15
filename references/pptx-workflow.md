@@ -25,4 +25,11 @@ AI Visual How-to 기본 폰트는 `Paperlogy 8 ExtraBold`, `Paperlogy 6 SemiBold
 5. 한글 어절 분리, 글리프 누락, 이미지 찌그러짐, 잘린 캡션을 확인한다.
 6. 가능하면 Microsoft PowerPoint에서 열어 편집 객체와 글꼴 경고를 최종 확인한다.
 
+## 로컬 폰트 안전 경계
+
+- 폰트 확인은 읽기 전용으로 수행한다.
+- 폰트 파일 복사·이동·개명·변조, 레지스트리 직접 등록, Office 캐시 삭제는 하지 않는다.
+- Windows 또는 다른 앱에 보이는 폰트도 PowerPoint에서 적용되지 않을 수 있다. 이때 PPTX XML의 문자열만 보고 성공으로 판정하지 않는다.
+- PowerPoint가 폰트를 거부하면 사용자가 Windows 표준 UI로 재설치하도록 안내하거나, 이미 PowerPoint에서 확인된 설치 폰트로 대체하고 대체 사실을 기록한다.
+
 현재 Codex 환경에서는 `presentations:Presentations` 스킬의 렌더·검증 도구를 우선 사용한다. 다른 환경에서는 동등한 PPTX 엔진과 렌더 검증 도구를 명시적으로 연결한다.

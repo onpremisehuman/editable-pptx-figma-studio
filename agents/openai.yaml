@@ -1,7 +1,7 @@
 interface:
   display_name: "Editable PPTX · Figma Studio"
-  short_description: "편집 가능한 PPTX·Figma 슬라이드와 카드뉴스 제작"
-  default_prompt: "Use $editable-pptx-figma-studio to create an editable PPTX or Figma presentation from my content."
+  short_description: "편집 가능한 PPTX·Figma·HTML 슬라이드와 카드뉴스 제작"
+  default_prompt: "Use $editable-pptx-figma-studio to ask me to choose PPTX, Figma, or HTML when the format is unspecified, then create the selected editable artifact with concise copy and fresh visual QA."
 
 policy:
   allow_implicit_invocation: true

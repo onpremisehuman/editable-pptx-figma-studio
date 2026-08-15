@@ -25,6 +25,7 @@ A user-supplied `DESIGN.md`, screenshot, brand guide, or named house style overr
 | [AI Visual How-to](ai-visual-howto/DESIGN.md) | AI 교육·실습 대상 | 화면 안내·프롬프트 실습·결과 검토 | medium | 실제 화면, 확대 크롭, 검색·생성 이미지 | KPI·아키텍처 중심 보고 |
 | [HP corporate motion](hp-corporate-motion/DESIGN.md) | 조직·사업 파트너 | 추진축·전환·출범 | medium | 사진, KPI, 화면 | 차분한 연구·법률 문서 |
 | [NVIDIA performance technical](nvidia-performance/DESIGN.md) | 기술 책임자·투자 판단 | 벤치마크·역량 스택 | high | 차트, 시스템, 하드웨어 | 시민 친화 안내 |
+| [Humanities editorial seminar](humanities-editorial/DESIGN.md) | 대학 세미나·교양 강의·연구 발표·성찰적 개인 AX 프로필 | 원문 인용·작품 분석·사료 해석·노동/시간 선언 | medium-high | 인용문, 작품 스틸, 사료, 개념 대조 | KPI·사업계획·절차 안내 |
 
 ## Decision rules
 
@@ -37,12 +38,14 @@ A user-supplied `DESIGN.md`, screenshot, brand guide, or named house style overr
 - AI 도구를 따라 하게 하거나 프롬프트·결과 검토를 실제 화면과 이미지로 가르치면 `AI Visual How-to`.
 - 사업 출범과 3~4개 추진축을 역동적으로 보이면 `HP`.
 - 성능·인프라·비교 수치가 핵심이면 `NVIDIA`.
+- 문학·철학·영화·역사·문화연구를 원문, 번역, 사료, 장면, 해석의 순서로 읽어내면 `Humanities`.
+- AX를 업무혁신 홍보가 아니라 반복노동에서 시간과 삶의 주도권을 회수하는 개인적 노동운동으로 서술하면 `Humanities`.
 
 If two contracts both fit, pick by evidence type, not personal taste. Do not merge more than two contracts in one deck. Within one slide, use one contract only.
 
 ## Korean font gate
 
-Contracts map typography to the user's installed Korean families. Use the exact named family for every weight. Most contracts use `에이투지체 8 ExtraBold`, `에이투지체 6 SemiBold`, and `에이투지체 4 Regular`; `AI Visual How-to` uses `비트로 코어 TTF` with `Paperlogy 8 ExtraBold`, `Paperlogy 6 SemiBold`, and `Paperlogy 4 Regular`. Never choose a generic family and toggle bold. Verify installation in the active PowerPoint/Figma renderer before delivery. Do not use Pretendard as a silent fallback.
+Contracts map typography to the user's installed Korean families. Use the exact named family for every weight. Most contracts use `에이투지체 8 ExtraBold`, `에이투지체 6 SemiBold`, and `에이투지체 4 Regular`; `AI Visual How-to` uses `비트로 코어 TTF` with `Paperlogy 8 ExtraBold`, `Paperlogy 6 SemiBold`, and `Paperlogy 4 Regular`; `Humanities` uses `조선일보명조` Regular for its serif axis and the exact `KoPubWorld돋움체` Light, Medium, and Bold family names for its sans-serif axis. Never synthesize bold for `조선일보명조`, choose a generic family, or use Pretendard as a silent fallback. Verify installation in the active PowerPoint/Figma renderer before delivery.
 
 ## Theme versus layout
 
@@ -57,6 +60,8 @@ The style contract does not choose the information relationship. Combine it with
 - `AI Visual How-to + context/focus zoom` for hands-on AI training
 - `HP + multi-axis` for transformation plans
 - `NVIDIA + comparison chart` for capability or benchmark
+- `Humanities + quotation hinge` for claim-to-interpretation transitions
+- `Humanities + archival evidence split` for close reading of a work, scene, or source
 
 Do not convert a sequence into a card grid or a comparison into a timeline merely to match a style.
 
@@ -78,6 +83,6 @@ Use generated images only for atmosphere, replaceable hero art, or isolated text
 
 - catalog reviewed: [getdesign.md](https://getdesign.md/design-md)
 - package used to inspect public templates: `getdesign` 0.6.x, MIT license
-- selected source slugs: `ibm`, `wired`, `apple`, `together.ai`, `wise`, `claude`, `hp`, `nvidia`; `AI Visual How-to` is a user-workflow-derived independent contract
+- selected source slugs: `ibm`, `wired`, `apple`, `together.ai`, `wise`, `claude`, `hp`, `nvidia`; `AI Visual How-to` is a user-workflow-derived independent contract; `Humanities` is an independent contract distilled from four user-authored university decks (149 slides total)
 - adaptation date: 2026-08-10
 - adaptation author: Codex agent, for the user's editable PPTX/Figma slide workflow

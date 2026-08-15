@@ -41,7 +41,7 @@ Blue provides the shell and navigation. Yellow marks one phrase the audience mus
 
 ## Typography
 
-Use this family priority without reordering it: `에이투지체 → 페이퍼로지 → KoPubWorld돋움체`. Choose the first family available to the active renderer and preserve the measured size hierarchy. For Figma MCP work, treat the absence of all three families as a blocking font gate rather than silently delivering a fallback. Map intent to the family's named weights instead of synthetic bold:
+Use this family priority without reordering it: `에이투지체 → 페이퍼로지 → KoPubWorld돋움체`. Choose the first family confirmed in the active renderer and preserve the measured size hierarchy. If none is available, do not mutate the user's font installation. Ask the user to install an official desktop TTF/OTF through the operating system's standard UI, or use the closest already-confirmed Korean family after disclosing the substitution. Never use `Noto Sans KR`, `Noto Sans CJK KR`, or Pretendard as the fallback. Map intent to the family's named weights instead of synthetic bold:
 
 - cover title: `에이투지체 7 Bold` or `8 ExtraBold`, 96–125 px on a 1920×1080 Figma reference canvas
 - section divider: `에이투지체 6 SemiBold` or `7 Bold`, about 96 px; allow a 64 px parenthetical/subtitle
@@ -51,7 +51,7 @@ Use this family priority without reordering it: `에이투지체 → 페이퍼�
 - screenshot caption and supporting note: 27–32 px
 - footer/source/page number: 21–24 px
 
-When falling back, keep weight intent equivalent: Paperlogy uses the same numbered weight names; KoPub uses `Bold` for display/subheads and `Medium` for ordinary copy and rails.
+When falling back, keep weight intent equivalent: Paperlogy uses the same numbered weight names; KoPub uses `Bold` for display/subheads and `Medium` for ordinary copy and rails. For PowerPoint, write the exact installed face into Latin, East Asian, other, and complex-script font slots. Use `Paperlogy 4 Regular` for ordinary body, `5 Medium` for stronger body, `6 SemiBold` for labels and subheads, `7 Bold` for titles, and `8 ExtraBold` for large display text. Do not use generic `Paperlogy` plus a synthetic Bold switch.
 
 Measured source distribution supports these defaults: the character-weighted median is 36 pt; the most-used sizes are 36, 20, 28, 40, 24, and 32 pt; the median slide maximum is 40 pt and the upper quartile is 44 pt. Multiply source PowerPoint points by 4/3 when translating the 1440×810 originals to 1920×1080 Figma pixels.
 
@@ -130,6 +130,8 @@ Choose the pattern that best serves the evidence. Keep the blue rail/footer shel
 
 ## Image and NLM-style visual layer
 
+- When the deck explains this production system or showcases its capability, use actual output captures before decorative generated imagery. Show the user's real PPTX, HTML, Figma, card-news, style-library, or exported-slide result at a readable size.
+- Preserve each capture's native aspect ratio. Use contain-fit with a deliberate frame or crop only when the crop removes non-essential browser chrome; never stretch an image to fill a slot.
 - A normal slide should include a meaningful screenshot, photo, illustration, infographic, map, or diagram whenever the subject has one.
 - Prefer real evidence for a how-to step. Use generated editorial imagery for abstract concepts, transitions, or emotional framing.
 - NotebookLM-style visual explanation is an optional layer: use it for a system map, causal chain, chronology, or stakeholder/process overview that would otherwise require a long paragraph.

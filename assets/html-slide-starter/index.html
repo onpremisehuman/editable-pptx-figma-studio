@@ -1,0 +1,1347 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>공공느낌 HTML 슬라이드</title>
+  <style>
+    @font-face {
+      font-family: "Paperlogy";
+      src: local("Paperlogy 4 Regular"), local("Paperlogy-4Regular");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: local("Paperlogy 5 Medium"), local("Paperlogy-5Medium");
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: local("Paperlogy 7 Bold"), local("Paperlogy-7Bold");
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: local("Paperlogy 8 ExtraBold"), local("Paperlogy-8ExtraBold");
+      font-weight: 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: local("Paperlogy 9 Black"), local("Paperlogy-9Black");
+      font-weight: 900;
+      font-display: swap;
+    }
+
+    :root {
+      --ink: #172536;
+      --navy: #063d68;
+      --navy-deep: #052f51;
+      --teal: #0c8390;
+      --teal-bright: #10aaa8;
+      --canvas: #eaf7fc;
+      --surface: #ffffff;
+      --subtle: #e7f5fb;
+      --line: #8fcaf2;
+      --muted: #637381;
+      --yellow: #ffd35a;
+      --gray-bar: #c6ced5;
+      --shadow: rgba(23, 37, 54, 0.14);
+      --header-gradient:
+        radial-gradient(circle at 58% -70%, rgba(102, 224, 226, 0.28), transparent 58%),
+        linear-gradient(105deg, #052f51 0%, #0c8390 56%, #06465f 100%);
+      --font: "Paperlogy", "KoPubWorld Dotum", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #eef2f5;
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow: hidden;
+    }
+
+    button { font: inherit; }
+
+    .app {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-rows: 52px minmax(0, 1fr) 64px;
+    }
+
+    .appbar,
+    .toolbar {
+      display: flex;
+      align-items: center;
+      padding: 0 22px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 3;
+    }
+
+    .appbar {
+      justify-content: space-between;
+      border-bottom: 1px solid #dce4e9;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 25px;
+      height: 25px;
+      border-radius: 7px;
+      background: var(--header-gradient);
+      box-shadow: 0 5px 14px rgba(6, 61, 104, 0.16);
+      flex: 0 0 auto;
+    }
+
+    .app-hint {
+      color: #73818c;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .app-actions { display: flex; align-items: center; gap: 8px; }
+
+    .tool-button,
+    .nav-button,
+    .dot-button {
+      border: 0;
+      cursor: pointer;
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .tool-button {
+      min-height: 34px;
+      padding: 0 13px;
+      border: 1px solid #d4dee5;
+      border-radius: 10px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .tool-button[aria-pressed="true"] {
+      color: #fff;
+      border-color: var(--navy);
+      background: var(--navy);
+    }
+
+    .tool-button:hover:not(:disabled),
+    .nav-button:hover:not(:disabled) { background: #edf7fb; }
+
+    button:focus-visible,
+    [contenteditable="true"]:focus-visible {
+      outline: 3px solid #ffbd2e;
+      outline-offset: 3px;
+    }
+
+    .stage {
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      padding: 8px 12px;
+      overflow: hidden;
+    }
+
+    .deck-viewport {
+      width: min(96vw, calc((100dvh - 132px) * 1.7777778), 1600px);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(23, 37, 54, 0.13);
+      border-radius: clamp(7px, 1.1vw, 18px);
+      background: var(--canvas);
+      box-shadow: 0 20px 60px rgba(30, 48, 62, 0.18), 0 2px 8px rgba(30, 48, 62, 0.08);
+    }
+
+    .slide-canvas {
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 1600px;
+      height: 900px;
+      transform-origin: top left;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      padding: 42px 60px 38px;
+      background:
+        radial-gradient(circle at 96% 3%, rgba(255, 255, 255, 0.92), transparent 31%),
+        linear-gradient(140deg, #edf9fd 0%, #e4f3f9 64%, #f6fbfd 100%);
+    }
+
+    .slide:not([hidden]) { animation: slide-in 180ms ease-out both; }
+
+    @keyframes slide-in {
+      from { opacity: 0; transform: translateX(12px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border: 1px solid rgba(6, 61, 104, 0.07);
+    }
+
+    .report-top {
+      height: 52px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+    }
+
+    .report-kicker {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 27px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .report-kicker::before {
+      content: "";
+      width: 8px;
+      height: 30px;
+      border-radius: 4px;
+      background: var(--navy);
+      box-shadow: 20px 0 30px rgba(16, 170, 168, 0.22);
+    }
+
+    .report-meta {
+      color: var(--muted);
+      font-size: 19px;
+      font-weight: 500;
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+
+    .page-no {
+      position: absolute;
+      left: 62px;
+      bottom: 24px;
+      color: rgba(6, 61, 104, 0.52);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      z-index: 2;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.45;
+      letter-spacing: -0.02em;
+    }
+
+    .nowrap { white-space: nowrap; }
+    .teal { color: var(--teal); }
+    .navy { color: var(--navy); }
+    .yellow-marker {
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      padding: 0 0.11em 0.04em;
+      background: linear-gradient(transparent 54%, rgba(255, 211, 90, 0.82) 54%);
+    }
+
+    .gradient-header {
+      min-height: 98px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 0 38px;
+      color: #fff;
+      border-radius: 18px;
+      background: var(--header-gradient);
+      box-shadow: inset 0 1px rgba(255, 255, 255, 0.18), 0 12px 24px rgba(6, 61, 104, 0.12);
+    }
+
+    .header-number {
+      min-width: 66px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      color: var(--navy-deep);
+      border-radius: 11px;
+      background: linear-gradient(135deg, #f3fbff, #cfefff);
+      font-size: 34px;
+      font-weight: 900;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    }
+
+    .gradient-header h2 {
+      margin: 0;
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 1.12;
+    }
+
+    .report-panel {
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.98);
+      overflow: hidden;
+    }
+
+    .subhead {
+      min-height: 62px;
+      display: grid;
+      place-items: center;
+      padding: 10px 18px;
+      color: var(--navy);
+      border-radius: 12px;
+      background: linear-gradient(100deg, #dff1f9 0%, #f7fcfe 52%, #dceff7 100%);
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.24;
+      text-align: center;
+      letter-spacing: -0.04em;
+    }
+
+    .editable-enabled [data-edit-key] {
+      border-radius: 4px;
+      cursor: text;
+    }
+
+    .editable-enabled [data-edit-key]:hover {
+      background-color: rgba(255, 211, 90, 0.24);
+      box-shadow: 0 0 0 4px rgba(255, 211, 90, 0.14);
+    }
+
+    /* 01. 표지 */
+    .hero-layout {
+      height: 710px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: 34px;
+      position: relative;
+    }
+
+    .hero-copy {
+      padding: 30px 0 46px 42px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 25px;
+      color: var(--teal);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--teal-bright);
+    }
+
+    .hero-copy h1 {
+      margin: 0;
+      color: var(--navy-deep);
+      font-size: 78px;
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -0.06em;
+    }
+
+    .hero-copy h1 .hero-accent {
+      display: block;
+      color: var(--teal);
+      font-size: 101px;
+      white-space: nowrap;
+    }
+
+    .hero-subtitle {
+      max-width: 640px;
+      margin: 24px 0 32px;
+      color: #3b4b58;
+      font-size: 29px;
+      line-height: 1.45;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, max-content);
+      gap: 16px;
+    }
+
+    .hero-metric {
+      min-width: 158px;
+      padding: 15px 18px 14px;
+      border-top: 4px solid var(--teal-bright);
+      background: rgba(255, 255, 255, 0.73);
+      box-shadow: 0 7px 22px rgba(6, 61, 104, 0.07);
+    }
+
+    .hero-metric strong {
+      display: block;
+      color: var(--navy);
+      font-size: 30px;
+      line-height: 1.1;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .hero-metric span {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .hero-visual {
+      height: 615px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      width: 650px;
+      height: 650px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(255, 255, 255, 0.98) 0 48%, rgba(207, 239, 249, 0.62) 49% 60%, rgba(255, 255, 255, 0) 61%),
+        conic-gradient(from 20deg, rgba(16, 170, 168, 0.17), rgba(6, 61, 104, 0.04), rgba(16, 170, 168, 0.17));
+    }
+
+    .hero-visual img {
+      width: 890px;
+      height: 560px;
+      object-fit: contain;
+      object-position: center;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 18px 20px rgba(6, 61, 104, 0.09));
+    }
+
+    .hero-caption {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      color: var(--muted);
+      font-size: 16px;
+      z-index: 2;
+    }
+
+    /* 02. 작동 구조 */
+    .structure-wrap { margin-top: 38px; }
+
+    .structure-panel {
+      height: 620px;
+      padding: 30px 34px 24px;
+      display: grid;
+      grid-template-columns: 405px 1fr;
+      grid-template-rows: 190px 1fr;
+      gap: 22px 34px;
+    }
+
+    .structure-metric {
+      padding: 22px 30px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #e8f7fc 0%, #f9fdff 100%);
+      border-left: 6px solid var(--teal-bright);
+    }
+
+    .structure-metric .label {
+      color: var(--navy);
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .structure-metric strong {
+      display: block;
+      margin: 15px 0 4px;
+      color: var(--navy);
+      font-size: 70px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      white-space: nowrap;
+    }
+
+    .structure-metric p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 20px;
+    }
+
+    .flow-board {
+      padding: 16px 22px 10px;
+      border-radius: 14px;
+      background: #fbfdfe;
+    }
+
+    .flow-title {
+      margin-bottom: 24px;
+      color: var(--navy);
+      font-size: 23px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      position: relative;
+    }
+
+    .flow::before {
+      content: "";
+      position: absolute;
+      left: 11%;
+      right: 11%;
+      top: 27px;
+      height: 4px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--teal-bright) 100%);
+    }
+
+    .flow-step {
+      display: grid;
+      justify-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .flow-dot {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      border: 6px solid #fff;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      box-shadow: 0 0 0 2px var(--line);
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .flow-step b {
+      margin-top: 14px;
+      color: var(--ink);
+      font-size: 22px;
+      white-space: nowrap;
+    }
+
+    .structure-visual {
+      grid-column: 1 / -1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      align-items: center;
+      gap: 22px;
+      border-top: 1px solid #dceaf0;
+      padding-top: 14px;
+    }
+
+    .structure-visual img {
+      width: 100%;
+      height: 320px;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .structure-summary {
+      display: grid;
+      gap: 12px;
+    }
+
+    .summary-line {
+      padding: 16px 17px;
+      border-radius: 10px;
+      color: var(--navy);
+      background: var(--subtle);
+      font-size: 20px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    /* 03. 수치 증거 */
+    .evidence-layout {
+      height: 705px;
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 0.97fr 1.03fr;
+      gap: 26px;
+    }
+
+    .evidence-main,
+    .evidence-visual {
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    .evidence-main {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 28px 32px 26px;
+    }
+
+    .evidence-main h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 44px;
+      line-height: 1.22;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+    }
+
+    .bar-comparison {
+      display: grid;
+      grid-template-columns: 1fr 80px 1fr;
+      align-items: end;
+      gap: 16px;
+      padding: 34px 44px 18px;
+    }
+
+    .bar-column {
+      height: 360px;
+      display: grid;
+      grid-template-rows: 1fr auto auto;
+      justify-items: center;
+      align-items: end;
+      gap: 10px;
+    }
+
+    .bar-value {
+      align-self: end;
+      width: 100px;
+      border-radius: 12px 12px 4px 4px;
+      position: relative;
+      box-shadow: inset 0 1px rgba(255, 255, 255, 0.7);
+    }
+
+    .bar-value.before {
+      height: 280px;
+      background: linear-gradient(#d7dde2, #b7c1c9);
+    }
+
+    .bar-value.after {
+      height: 92px;
+      background: linear-gradient(#ffdf77, #ffc940);
+    }
+
+    .bar-value::before {
+      content: attr(data-value);
+      position: absolute;
+      left: 50%;
+      top: -46px;
+      transform: translateX(-50%);
+      color: var(--navy);
+      font-size: 32px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .bar-label {
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .bar-sub {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .arrow-svg {
+      width: 76px;
+      height: 76px;
+      align-self: center;
+    }
+
+    .impact {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 22px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--subtle), #fff8d8);
+    }
+
+    .impact span { color: var(--muted); font-size: 19px; }
+    .impact strong { color: var(--navy); font-size: 42px; font-weight: 900; white-space: nowrap; }
+
+    .evidence-visual {
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 82px 1fr 136px;
+    }
+
+    .evidence-visual .subhead {
+      margin: 16px 18px 0;
+    }
+
+    .evidence-visual img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+      object-position: center;
+      padding: 10px 32px 0;
+    }
+
+    .evidence-points {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 12px 18px 18px;
+    }
+
+    .evidence-point {
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      border-top: 3px solid var(--teal-bright);
+      background: #f5fbfd;
+      color: var(--navy);
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    /* 04. 지역의료 3축 */
+    .access-wrap { margin-top: 26px; }
+
+    .access-panel { height: 642px; padding: 20px 24px 24px; }
+
+    .access-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .access-metric {
+      padding: 18px 10px 16px;
+      text-align: center;
+    }
+
+    .access-metric strong {
+      display: block;
+      color: var(--navy);
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1.08;
+      white-space: nowrap;
+    }
+
+    .access-metric span {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .access-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      height: 460px;
+    }
+
+    .access-card {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: 80px 82px 1fr;
+      padding: 12px;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .access-card .subhead { min-height: 68px; font-size: 25px; }
+
+    .access-copy {
+      display: grid;
+      place-items: center;
+      padding: 10px 16px 0;
+      color: var(--ink);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+      letter-spacing: -0.035em;
+    }
+
+    .access-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+      object-position: center;
+      padding: 0 14px;
+    }
+
+    .access-card .wide-scene {
+      object-fit: cover;
+      object-position: 35% 50%;
+      clip-path: inset(6% 0 4% round 8px);
+    }
+
+    /* 05. 결론 */
+    .closing-layout {
+      height: 710px;
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      grid-template-rows: 1fr 142px;
+      gap: 24px 34px;
+      align-items: center;
+    }
+
+    .closing-copy { padding: 24px 0 12px 44px; }
+
+    .closing-copy .eyebrow {
+      margin-bottom: 18px;
+      color: var(--teal);
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .closing-copy h2 {
+      margin: 0;
+      color: var(--navy-deep);
+      font-size: 66px;
+      line-height: 1.14;
+      font-weight: 900;
+      letter-spacing: -0.06em;
+    }
+
+    .closing-copy p {
+      margin: 24px 0 0;
+      color: #40515e;
+      font-size: 27px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    .closing-visual {
+      height: 510px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .closing-visual::before {
+      content: "";
+      position: absolute;
+      inset: 10px 24px 0 0;
+      border-radius: 46% 54% 52% 48% / 46% 41% 59% 54%;
+      background: radial-gradient(circle at center, #fff 0 52%, #dff2f8 53% 67%, transparent 68%);
+    }
+
+    .closing-visual img {
+      width: 790px;
+      height: 480px;
+      object-fit: contain;
+      position: relative;
+      z-index: 1;
+    }
+
+    .journey {
+      grid-column: 1 / -1;
+      height: 142px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      overflow: hidden;
+      border-radius: 18px;
+      background: var(--header-gradient);
+      color: #fff;
+      box-shadow: 0 14px 28px rgba(6, 61, 104, 0.13);
+    }
+
+    .journey-step {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      align-items: center;
+      gap: 18px;
+      padding: 0 34px;
+      position: relative;
+    }
+
+    .journey-step + .journey-step::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 28px;
+      bottom: 28px;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .journey-step b {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      color: var(--navy-deep);
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff, #cdeffc);
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .journey-step strong {
+      display: block;
+      font-size: 27px;
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+    }
+
+    .journey-step span {
+      display: block;
+      margin-top: 6px;
+      color: rgba(255, 255, 255, 0.79);
+      font-size: 17px;
+      white-space: nowrap;
+    }
+
+    .toolbar {
+      justify-content: center;
+      gap: 18px;
+      border-top: 1px solid #dce4e9;
+    }
+
+    .nav-button {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #d4dee5;
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .nav-button:disabled {
+      cursor: default;
+      opacity: 0.38;
+    }
+
+    .nav-button svg { width: 20px; height: 20px; }
+
+    .dots { display: flex; align-items: center; gap: 6px; }
+
+    .dot-button {
+      width: 26px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border-radius: 8px;
+    }
+
+    .dot-button::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #b8c4cc;
+      transition: width 160ms ease, background 160ms ease, border-radius 160ms ease;
+    }
+
+    .dot-button[aria-current="true"]::before {
+      width: 22px;
+      border-radius: 8px;
+      background: var(--teal);
+    }
+
+    .counter {
+      min-width: 54px;
+      color: #54636f;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 700px) {
+      .app { grid-template-rows: 48px minmax(0, 1fr) 58px; }
+      .appbar { padding: 0 12px; }
+      .app-hint { display: none; }
+      .brand { font-size: 13px; }
+      .tool-button { min-height: 32px; padding: 0 9px; font-size: 12px; }
+      .stage { padding: 6px; }
+      .deck-viewport { width: min(97vw, calc((100dvh - 118px) * 1.7777778)); }
+      .toolbar { gap: 10px; padding: 0 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media print {
+      @page { size: 16in 9in; margin: 0; }
+      body { overflow: visible; background: #fff; }
+      .app { display: block; }
+      .appbar, .toolbar { display: none !important; }
+      .stage { display: block; padding: 0; overflow: visible; }
+      .deck-viewport { width: 1600px; height: auto; aspect-ratio: auto; overflow: visible; border: 0; box-shadow: none; }
+      .slide-canvas { position: static; width: 1600px; height: auto; transform: none !important; }
+      .slide, .slide[hidden] {
+        display: block !important;
+        position: relative;
+        width: 1600px;
+        height: 900px;
+        break-after: page;
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="appbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>공공느낌 HTML 슬라이드</span>
+      </div>
+      <div class="app-actions">
+        <span class="app-hint">← → 키로 넘기기 · 문안은 브라우저에서 자동 저장</span>
+        <button class="tool-button" id="editToggle" type="button" aria-pressed="false">문안 편집</button>
+        <button class="tool-button" id="printButton" type="button">PDF 인쇄</button>
+      </div>
+    </header>
+
+    <main class="stage" aria-label="공공느낌 슬라이드 덱">
+      <div class="deck-viewport" id="deckViewport">
+        <div class="slide-canvas" id="slideCanvas">
+          <section class="slide" data-slide="0" aria-labelledby="slide-title-1">
+            <div class="report-top">
+              <div class="report-kicker" data-edit-key="s1-kicker">2026년 상반기 주요성과</div>
+              <div class="report-meta" data-edit-key="s1-meta">광양형 지역돌봄 · HTML 디자인 문법 테스트</div>
+            </div>
+            <div class="hero-layout">
+              <div class="hero-copy">
+                <div class="hero-eyebrow" data-edit-key="s1-eyebrow">생활권 통합돌봄</div>
+                <h1 id="slide-title-1" data-edit-key="s1-title">시민 모두의<span class="hero-accent">돌봄 연결</span></h1>
+                <p class="hero-subtitle" data-edit-key="s1-subtitle">한 번의 신청으로 이송·협진·회복까지<br>생활권 안에서 이어지는 공공서비스</p>
+                <div class="hero-metrics" aria-label="핵심 예시 수치">
+                  <div class="hero-metric"><strong data-edit-key="s1-metric-1">4.6만명</strong><span data-edit-key="s1-label-1">돌봄 신청</span></div>
+                  <div class="hero-metric"><strong data-edit-key="s1-metric-2">80분</strong><span data-edit-key="s1-label-2">이송 시작</span></div>
+                  <div class="hero-metric"><strong data-edit-key="s1-metric-3">24시간</strong><span data-edit-key="s1-label-3">상담 연결</span></div>
+                </div>
+              </div>
+              <div class="hero-visual">
+                <img src="assets/healthcare-public-service-illustrations.png" alt="가정 돌봄, 응급 이송, 원격 협진, 재활 회복을 이어 보여주는 3D 삽화">
+                <div class="hero-caption">AI 생성 삽화 · 문안/수치는 HTML 네이티브</div>
+              </div>
+            </div>
+            <div class="page-no">01 / 05</div>
+          </section>
+
+          <section class="slide" data-slide="1" aria-labelledby="slide-title-2" hidden>
+            <div class="report-top">
+              <div class="report-kicker">2026년 상반기 주요성과</div>
+              <div class="report-meta">돌봄은 사업 목록이 아니라 연결 구조</div>
+            </div>
+            <div class="structure-wrap">
+              <div class="gradient-header">
+                <span class="header-number">1</span>
+                <h2 id="slide-title-2" data-edit-key="s2-title">한 번의 신청, 네 장면 연결</h2>
+              </div>
+              <div class="report-panel structure-panel">
+                <div class="structure-metric">
+                  <div class="label" data-edit-key="s2-label">생활권 통합돌봄</div>
+                  <strong data-edit-key="s2-metric">4.6만명</strong>
+                  <p data-edit-key="s2-copy">돌봄 신청 · 서비스 연계</p>
+                </div>
+                <div class="flow-board">
+                  <div class="flow-title" data-edit-key="s2-flow-title">분절된 서비스를 하나의 흐름으로</div>
+                  <div class="flow" aria-label="돌봄 서비스 진행 단계">
+                    <div class="flow-step"><span class="flow-dot">01</span><b data-edit-key="s2-flow-1">신청</b></div>
+                    <div class="flow-step"><span class="flow-dot">02</span><b data-edit-key="s2-flow-2">이송</b></div>
+                    <div class="flow-step"><span class="flow-dot">03</span><b data-edit-key="s2-flow-3">협진</b></div>
+                    <div class="flow-step"><span class="flow-dot">04</span><b data-edit-key="s2-flow-4">회복</b></div>
+                  </div>
+                </div>
+                <div class="structure-visual">
+                  <img src="assets/healthcare-public-service-illustrations.png" alt="집에서 시작해 이송과 원격 협진, 재활로 이어지는 돌봄 서비스 삽화">
+                  <div class="structure-summary">
+                    <div class="summary-line" data-edit-key="s2-summary-1">신청 창구 통합</div>
+                    <div class="summary-line" data-edit-key="s2-summary-2">전문의 상시 연결</div>
+                    <div class="summary-line" data-edit-key="s2-summary-3">퇴원 이후 회복 연계</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="page-no">02 / 05</div>
+          </section>
+
+          <section class="slide" data-slide="2" aria-labelledby="slide-title-3" hidden>
+            <div class="report-top">
+              <div class="report-kicker">2026년 상반기 주요성과</div>
+              <div class="report-meta">기존 / 개선 · 핵심 수치 비교</div>
+            </div>
+            <div class="evidence-layout">
+              <div class="evidence-main">
+                <h2 id="slide-title-3" data-edit-key="s3-title">이송 시작시간<br><span class="nowrap">490분에서 <span class="yellow-marker">80분</span></span></h2>
+                <div class="bar-comparison" aria-label="기존 490분과 개선 80분 비교 막대">
+                  <div class="bar-column">
+                    <div class="bar-value before" data-value="490분"></div>
+                    <div class="bar-label">기존</div>
+                    <div class="bar-sub">기관별 개별 연결</div>
+                  </div>
+                  <svg class="arrow-svg" viewBox="0 0 76 76" role="img" aria-label="개선 방향">
+                    <defs>
+                      <linearGradient id="arrowGradient" x1="0" x2="1">
+                        <stop offset="0" stop-color="#063d68"/>
+                        <stop offset="1" stop-color="#10aaa8"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M8 33h38V20l22 18-22 18V43H8z" fill="url(#arrowGradient)"/>
+                  </svg>
+                  <div class="bar-column">
+                    <div class="bar-value after" data-value="80분"></div>
+                    <div class="bar-label">개선</div>
+                    <div class="bar-sub">통합 조정·즉시 연결</div>
+                  </div>
+                </div>
+                <div class="impact"><span data-edit-key="s3-impact-label">시작까지 걸리는 시간</span><strong data-edit-key="s3-impact">대폭 단축</strong></div>
+              </div>
+              <div class="evidence-visual">
+                <div class="subhead" data-edit-key="s3-subhead">전문의 연결, 대기 대신 상시 협진</div>
+                <img src="assets/telemedicine-consultation.png" alt="고령자가 태블릿 화면 속 여성 의사와 원격 상담하는 3D 삽화">
+                <div class="evidence-points">
+                  <div class="evidence-point" data-edit-key="s3-point-1">24시간 상담</div>
+                  <div class="evidence-point" data-edit-key="s3-point-2">진료 공백 축소</div>
+                  <div class="evidence-point" data-edit-key="s3-point-3">전문의 즉시 연결</div>
+                </div>
+              </div>
+            </div>
+            <div class="page-no">03 / 05</div>
+          </section>
+
+          <section class="slide" data-slide="3" aria-labelledby="slide-title-4" hidden>
+            <div class="report-top">
+              <div class="report-kicker">2026년 상반기 주요성과</div>
+              <div class="report-meta">접근성 개선의 핵심 지표</div>
+            </div>
+            <div class="access-wrap">
+              <div class="gradient-header">
+                <span class="header-number">2</span>
+                <h2 id="slide-title-4" data-edit-key="s4-title">끊김 없는 지역의료 접근성</h2>
+              </div>
+              <div class="report-panel access-panel">
+                <div class="access-metrics">
+                  <div class="access-metric"><strong data-edit-key="s4-metric-1">80분</strong><span data-edit-key="s4-metric-label-1">이송 시작</span></div>
+                  <div class="access-metric"><strong data-edit-key="s4-metric-2">24시간</strong><span data-edit-key="s4-metric-label-2">상담 가능</span></div>
+                  <div class="access-metric"><strong data-edit-key="s4-metric-3">3단계</strong><span data-edit-key="s4-metric-label-3">생활권 연계</span></div>
+                </div>
+                <div class="access-cards">
+                  <article class="access-card">
+                    <div class="subhead" data-edit-key="s4-card-title-1">이송 시작시간<br>대폭 단축</div>
+                    <div class="access-copy" data-edit-key="s4-card-copy-1">통합 조정으로<br><span class="nowrap">490분 → 80분</span></div>
+                    <img src="assets/emergency-transfer.png" alt="구급차와 병원으로 환자를 이송하는 3D 삽화">
+                  </article>
+                  <article class="access-card">
+                    <div class="subhead" data-edit-key="s4-card-title-2">원격협진<br>상시 연결</div>
+                    <div class="access-copy" data-edit-key="s4-card-copy-2">진료 공백 없이<br>전문의 연결</div>
+                    <img src="assets/telemedicine-consultation.png" alt="태블릿으로 전문의와 연결하는 원격 협진 3D 삽화">
+                  </article>
+                  <article class="access-card">
+                    <div class="subhead" data-edit-key="s4-card-title-3">퇴원 이후<br>회복까지</div>
+                    <div class="access-copy" data-edit-key="s4-card-copy-3">재활·돌봄·복약을<br>하나의 흐름으로</div>
+                    <img src="assets/home-recovery-care.png" alt="돌봄 인력이 고령자의 보행 재활을 돕는 3D 삽화">
+                  </article>
+                </div>
+              </div>
+            </div>
+            <div class="page-no">04 / 05</div>
+          </section>
+
+          <section class="slide" data-slide="4" aria-labelledby="slide-title-5" hidden>
+            <div class="report-top">
+              <div class="report-kicker">2026년 상반기 주요성과</div>
+              <div class="report-meta">국민 체감 결과</div>
+            </div>
+            <div class="closing-layout">
+              <div class="closing-copy">
+                <div class="eyebrow" data-edit-key="s5-eyebrow">생활권 안에서 완결되는 돌봄</div>
+                <h2 id="slide-title-5" data-edit-key="s5-title">제도는 하나로,<br><span class="teal">서비스는 가까이</span></h2>
+                <p data-edit-key="s5-copy">신청 창구를 찾는 시간은 줄이고<br>시민이 회복하는 시간은 늘립니다.</p>
+              </div>
+              <div class="closing-visual">
+                <img src="assets/healthcare-public-service-illustrations.png" alt="가정 돌봄부터 이송, 원격 협진, 재활까지 연결된 공공서비스 3D 삽화">
+              </div>
+              <div class="journey" aria-label="국민이 체감하는 세 가지 변화">
+                <div class="journey-step"><b>01</b><div><strong data-edit-key="s5-journey-1">한 번의 신청</strong><span data-edit-key="s5-journey-copy-1">창구를 헤매지 않도록</span></div></div>
+                <div class="journey-step"><b>02</b><div><strong data-edit-key="s5-journey-2">끊김 없는 연결</strong><span data-edit-key="s5-journey-copy-2">이송과 협진을 바로</span></div></div>
+                <div class="journey-step"><b>03</b><div><strong data-edit-key="s5-journey-3">생활권 회복</strong><span data-edit-key="s5-journey-copy-3">퇴원 이후까지 가까이</span></div></div>
+              </div>
+            </div>
+            <div class="page-no">05 / 05</div>
+          </section>
+        </div>
+      </div>
+      <p class="sr-only" id="slideAnnouncement" aria-live="polite">1번 슬라이드</p>
+    </main>
+
+    <nav class="toolbar" aria-label="슬라이드 탐색">
+      <button class="nav-button" id="prevButton" type="button" aria-label="이전 슬라이드" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="counter" id="counter" aria-live="polite">1 / 5</span>
+      <div class="dots" id="dots" aria-label="슬라이드 바로 이동"></div>
+      <button class="nav-button" id="nextButton" type="button" aria-label="다음 슬라이드">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (() => {
+      const app = document.getElementById('app');
+      const viewport = document.getElementById('deckViewport');
+      const canvas = document.getElementById('slideCanvas');
+      const slides = [...document.querySelectorAll('.slide')];
+      const dots = document.getElementById('dots');
+      const prevButton = document.getElementById('prevButton');
+      const nextButton = document.getElementById('nextButton');
+      const counter = document.getElementById('counter');
+      const announcement = document.getElementById('slideAnnouncement');
+      const editToggle = document.getElementById('editToggle');
+      const printButton = document.getElementById('printButton');
+      const storagePrefix = 'gov-report-html-slide:';
+      let current = 0;
+      let editMode = false;
+
+      const fitCanvas = () => {
+        const scale = viewport.clientWidth / 1600;
+        canvas.style.transform = `scale(${scale})`;
+      };
+
+      const dotButtons = slides.map((slide, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'dot-button';
+        button.setAttribute('aria-label', `${index + 1}번 슬라이드로 이동`);
+        button.addEventListener('click', () => showSlide(index));
+        dots.appendChild(button);
+        return button;
+      });
+
+      const showSlide = (index) => {
+        current = Math.max(0, Math.min(index, slides.length - 1));
+        slides.forEach((slide, slideIndex) => {
+          const active = slideIndex === current;
+          slide.hidden = !active;
+          slide.setAttribute('aria-hidden', String(!active));
+        });
+        dotButtons.forEach((button, dotIndex) => {
+          if (dotIndex === current) button.setAttribute('aria-current', 'true');
+          else button.removeAttribute('aria-current');
+        });
+        prevButton.disabled = current === 0;
+        nextButton.disabled = current === slides.length - 1;
+        counter.textContent = `${current + 1} / ${slides.length}`;
+        announcement.textContent = `${current + 1}번 슬라이드: ${slides[current].querySelector('h1, h2')?.textContent.trim() ?? ''}`;
+      };
+
+      const setEditMode = (enabled) => {
+        editMode = enabled;
+        app.classList.toggle('editable-enabled', enabled);
+        editToggle.setAttribute('aria-pressed', String(enabled));
+        editToggle.textContent = enabled ? '편집 완료' : '문안 편집';
+        document.querySelectorAll('[data-edit-key]').forEach((element) => {
+          element.contentEditable = enabled ? 'true' : 'false';
+          element.spellcheck = false;
+        });
+      };
+
+      document.querySelectorAll('[data-edit-key]').forEach((element) => {
+        const key = `${storagePrefix}${element.dataset.editKey}`;
+        const saved = localStorage.getItem(key);
+        if (saved !== null) element.innerHTML = saved;
+        element.addEventListener('input', () => localStorage.setItem(key, element.innerHTML));
+      });
+
+      editToggle.addEventListener('click', () => setEditMode(!editMode));
+      printButton.addEventListener('click', () => window.print());
+      prevButton.addEventListener('click', () => showSlide(current - 1));
+      nextButton.addEventListener('click', () => showSlide(current + 1));
+
+      document.addEventListener('keydown', (event) => {
+        if (event.target.closest('[contenteditable="true"]')) return;
+        if (event.key === 'ArrowLeft' || event.key === 'PageUp') showSlide(current - 1);
+        if (event.key === 'ArrowRight' || event.key === 'PageDown' || event.key === ' ') showSlide(current + 1);
+        if (event.key === 'Home') showSlide(0);
+        if (event.key === 'End') showSlide(slides.length - 1);
+      });
+
+      window.addEventListener('resize', fitCanvas, { passive: true });
+      new ResizeObserver(fitCanvas).observe(viewport);
+      fitCanvas();
+      showSlide(0);
+    })();
+  </script>
+</body>
+</html>
