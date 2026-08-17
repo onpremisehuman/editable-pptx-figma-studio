@@ -1,5 +1,9 @@
 # Figma 카드뉴스 제작
 
+## 제작 경로
+
+작업 전에 [figma-workflow.md](figma-workflow.md)를 읽고 로컬 Figwright MCP 연결을 먼저 확인한다. 사용자가 원격 경로를 명시적으로 요청했거나 로컬 연결을 사용할 수 없을 때만 공식 원격 Figma MCP로 전환한다.
+
 ## 기본 규격
 
 - 기본 프레임: 1080×1350 px
