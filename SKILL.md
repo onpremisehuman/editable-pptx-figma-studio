@@ -55,7 +55,7 @@ Read [pptx-workflow.md](references/pptx-workflow.md) completely before generatin
 
 ## Build Figma Slides
 
-Read [figma-workflow.md](references/figma-workflow.md) completely before any Figma write. Use the required Figma prerequisite skills before MCP calls. Create native text, frames, shapes, variables, and groups. When a required Korean font is missing, use a licensed remote-font or Desktop-plugin/local-font route first; otherwise choose an installed non-banned Korean family and disclose the substitution. Never silently substitute Noto Sans.
+Read [figma-workflow.md](references/figma-workflow.md) completely before any Figma write. Prefer the local Figwright MCP route when Figma Desktop is available, the user requests local work, exact installed fonts matter, or the remote MCP quota is unavailable. Use the required Figma prerequisite skills before official remote MCP calls. Create native text, frames, shapes, variables, Auto Layout, components, and groups; do not reproduce PPTX or HTML as a pasted or subordinate layout. When a required Korean font is missing, use a licensed remote-font or Desktop-plugin/local-font route first; otherwise choose an installed non-banned Korean family and disclose the substitution. Never silently substitute Noto Sans or write machine-specific local paths into repository documentation.
 
 ## Build Figma card-news
 
