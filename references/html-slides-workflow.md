@@ -9,7 +9,9 @@ Use this route when the user requests browser-editable slides, responsive presen
 - Do not paste full-slide screenshots as the implementation.
 - Preserve exact facts and record source provenance in a visible source area, comments, or adjacent notes.
 
-Start from `assets/html-slide-starter/` when no stronger reference exists. Replace its example content and imagery; never present example statistics as real evidence.
+Start from `assets/html-slide-starter/` when no stronger reference exists. For the three house styles (public work report, humanities editorial, user PPT style), start from the verified style references in `assets/style-references/malthus-ai-html/` instead; they are style references only and do not yet include the edit/autosave behavior required below.
+
+Weight-named Korean families (`Paperlogy 4 Regular`, `A2Z 7 Bold`, `KoPubWorldDotum Bold`) sometimes fail to resolve as CSS family names. Map them with `@font-face { src: local('<full name>') }` and confirm with the font check in `assets/style-references/malthus-ai-html/tools/shoot.cjs`, which flags any family that silently fell back. Replace its example content and imagery; never present example statistics as real evidence.
 
 ## Required behavior
 

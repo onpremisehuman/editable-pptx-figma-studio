@@ -45,6 +45,8 @@ Read [design-library/INDEX.md](references/design-library/INDEX.md) when the user
 - Read [user-ppt-style.md](references/user-ppt-style.md) when the user says `내 스타일` or references their prior PowerPoint work.
 - Read [slide-layout-library.md](references/slide-layout-library.md) when the information relationship or layout family is undecided.
 
+When the user points to their own reference decks (`내 스타일`, a named deck, an archive), render and measure the originals before building; see `references/workflow.md` section 3-1. Verified HTML reproductions of the public work report, humanities editorial, and user PPT styles live in `assets/style-references/malthus-ai-html/`.
+
 Never use purple as a generic AI color. Never use Pretendard, Noto Sans KR, or Noto Sans CJK KR as a fallback. In PowerPoint, apply the installed face name for the intended weight, such as `Paperlogy 4 Regular`, `Paperlogy 6 SemiBold`, and `Paperlogy 8 ExtraBold`; do not assign the generic `Paperlogy` family and rely on the Bold toggle to synthesize hierarchy.
 
 If the preferred Korean font is not available to the active renderer, use read-only checks and report the mismatch. Never install, copy, rename, patch, subset, or rewrite a local font; never edit Windows font registry values or Office font caches; never replace a user's existing font files. Ask the user to install the official desktop font through Windows Settings/Explorer, or select the closest already-installed non-banned Korean family and disclose it. Treat a font as applied only after the real output surface reports or visibly renders that family; a font string in authoring code or an OS-level file listing is not proof.

@@ -1,0 +1,19 @@
+/* 공통 무대. 각 스타일 파일이 색·글꼴·장면을 정의한다. */
+html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
+.slide { position: absolute; inset: 0; display: none; overflow: hidden; box-sizing: border-box; }
+.slide.on { display: block; }
+.slide * { box-sizing: border-box; }
+img { display: block; }
+
+/* 검수용 전 장 나열 */
+body.all { overflow: auto; background: #444; }
+body.all .stage { position: static; transform: none; margin: 0 auto; height: auto; }
+body.all .slide { position: relative; display: block; width: 1920px; height: 1080px; margin: 0 0 24px; }
+
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { background: none; overflow: visible; height: auto; }
+  .stage { position: static; transform: none !important; height: auto; }
+  .slide { position: relative; display: block !important; page-break-after: always; }
+}

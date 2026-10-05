@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>맬서스와 AI — 공공업무보고</title>
+<link rel="stylesheet" href="deck.css">
+<style>
+/* 원본: 정부 업무보고 아카이브(2025.12·2026.7, 330장)에서 반복되는 장면군을 조합
+   - 선언형 표지(남색 사진·빛), 기획예산처식 탭+거대 수치+흰 카드, 외교부식 번호 제목+남색 이름표+회색 패널 체크 목록,
+     정책 구조+하단 요약 띠, 교육부식 번호 막대 마무리
+   서체: 에이투지체(A2Z) 8 ExtraBold/7 Bold/5 Medium. 부처 로고·부처명은 쓰지 않음(사칭 방지). */
+@font-face { font-family: 'A2ZB'; src: local('A2Z 7 Bold'), local('A2Z7Bold'), local('A2Z-7Bold'); }
+:root { --navy: #0B1F5C; --navy2: #14307E; --blue: #2457D6; --cyan: #33C6F0; --yellow: #FFD23F; --gray: #E7E9EF; --ink: #10204A; }
+.slide { font-family: 'A2Z 5 Medium'; color: var(--ink); background: #fff; }
+.xb { font-family: 'A2Z 8 ExtraBold'; }
+.b { font-family: 'A2ZB', 'A2Z 8 ExtraBold'; }
+.navybg { background: radial-gradient(ellipse at 70% 0%, #1E4AC0 0%, #0B1F5C 55%, #071440 100%); color: #fff; }
+.cy { color: var(--cyan); }
+.bl { color: var(--blue); }
+.src { font-size: 19px; opacity: .7; }
+.tag { position: absolute; right: 40px; top: 28px; font-size: 20px; padding: 6px 16px; border: 1.5px solid currentColor; border-radius: 30px; opacity: .8; }
+.card { background: #fff; border-radius: 22px; color: var(--ink); box-shadow: 0 10px 30px rgba(0,0,30,.35); }
+.chk { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 6px; background: var(--blue); color: #fff; font-size: 22px; margin-right: 12px; vertical-align: -4px; }
+.res { color: #1D8FB8; }
+</style>
+</head>
+<body>
+<div class="stage">
+
+<!-- 1. 선언형 표지: 남색 사진 + 빛 줄기 + 큰 선언 -->
+<section class="slide navybg">
+  <img src="assets/datacenter.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;mix-blend-mode:screen;filter:grayscale(1)" alt="데이터센터">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,20,64,.92) 0%,rgba(7,20,64,.55) 55%,rgba(7,20,64,.2) 100%)"></div>
+  <svg width="1920" height="1080" style="position:absolute;inset:0">
+    <path d="M1100 1080 C 1350 760, 1600 520, 1920 380" stroke="#33C6F0" stroke-width="3" fill="none" opacity=".7"/>
+    <path d="M1000 1080 C 1300 700, 1580 420, 1920 260" stroke="#7FA6FF" stroke-width="2" fill="none" opacity=".5"/>
+    <path d="M1250 1080 C 1450 840, 1700 640, 1920 560" stroke="#FFD23F" stroke-width="2" fill="none" opacity=".45"/>
+  </svg>
+  <div class="tag">AI 미래전략 검토 · 예시</div>
+  <div style="position:absolute;left:140px;top:300px">
+    <div class="b" style="font-size:38px;color:#AFC4FF">맬서스 인구론과 AI</div>
+    <div class="xb" style="font-size:112px;line-height:1.15;margin-top:18px;letter-spacing:-0.03em">경고를 <span class="cy">설계</span>로,<br>한계를 <span style="color:var(--yellow)">기회</span>로</div>
+    <div style="font-size:34px;margin-top:40px;color:#D6E0FF">2026. 10. 5.</div>
+  </div>
+</section>
+
+<!-- 2. 기획예산처식: 탭 + 결론 제목 + 왼쪽 거대 수치 + 흰 카드 차트 -->
+<section class="slide navybg">
+  <div style="position:absolute;left:80px;top:46px;display:flex;gap:26px">
+    <div class="b" style="width:480px;height:62px;border-radius:40px;background:linear-gradient(90deg,#3A2EB8,#2457D6);display:grid;place-items:center;font-size:30px;border:2px solid #9DB3FF">경고</div>
+    <div class="b" style="width:480px;height:62px;border-radius:40px;border:2px solid #3D5AAE;display:grid;place-items:center;font-size:30px;color:#4F69B5">돌파</div>
+    <div class="b" style="width:480px;height:62px;border-radius:40px;border:2px solid #3D5AAE;display:grid;place-items:center;font-size:30px;color:#4F69B5">과제</div>
+  </div>
+  <div class="xb" style="position:absolute;left:0;right:0;top:150px;text-align:center;font-size:58px">사람은 <span class="cy">8배</span> 늘었고, <span class="cy">식량</span>은 따라잡았습니다</div>
+  <div style="position:absolute;left:110px;top:330px;width:440px">
+    <div style="font-size:30px;color:#C9D6FF">맬서스 『인구론』 출간 무렵</div>
+    <div class="xb" style="font-size:120px;line-height:1.1">10억</div>
+    <div style="height:2px;background:#3D5AAE;margin:34px 0"></div>
+    <div style="font-size:30px;color:#C9D6FF">2022년 11월 세계 인구</div>
+    <div class="xb" style="font-size:120px;line-height:1.1;background:linear-gradient(90deg,#fff,#7FD8FF);-webkit-background-clip:text;color:transparent">80억</div>
+  </div>
+  <div class="card" style="position:absolute;left:620px;top:310px;width:1200px;height:600px;padding:36px 50px">
+    <div class="b" style="font-size:32px;text-align:center">세계 인구 10억 명 단위 도달 시점</div>
+    <div class="src" style="text-align:center;color:#555;opacity:1">UN 세계인구전망 · 단위: 억 명</div>
+    <svg width="1100" height="440" viewBox="0 0 1100 440">
+      <line x1="40" y1="380" x2="1080" y2="380" stroke="#999" stroke-width="2"/>
+      <g font-family="A2Z 5 Medium" font-size="22" fill="#444" text-anchor="middle">
+        <!-- 1804·1927·1960·1974·1987·1999·2011·2022 : 막대 높이 = 억 명 × 4.4 -->
+        <rect x="70" y="336" width="80" height="44" fill="#B8C2D8"/><text x="110" y="412">1804</text><text x="110" y="324">10</text>
+        <rect x="195" y="292" width="80" height="88" fill="#B8C2D8"/><text x="235" y="412">1927</text><text x="235" y="280">20</text>
+        <rect x="320" y="248" width="80" height="132" fill="#9FB0D6"/><text x="360" y="412">1960</text><text x="360" y="236">30</text>
+        <rect x="445" y="204" width="80" height="176" fill="#859FD8"/><text x="485" y="412">1974</text><text x="485" y="192">40</text>
+        <rect x="570" y="160" width="80" height="220" fill="#6A8CDB"/><text x="610" y="412">1987</text><text x="610" y="148">50</text>
+        <rect x="695" y="116" width="80" height="264" fill="#4F79DD"/><text x="735" y="412">1999</text><text x="735" y="104">60</text>
+        <rect x="820" y="72" width="80" height="308" fill="#3466DA"/><text x="860" y="412">2011</text><text x="860" y="60">70</text>
+        <rect x="945" y="28" width="80" height="352" fill="#14307E"/><text x="985" y="412">2022</text><text x="985" y="20" font-family="A2Z 8 ExtraBold" fill="#2457D6">80</text>
+      </g>
+      <path d="M 110 300 C 400 290, 700 160, 960 30" stroke="#F59E0B" stroke-width="5" fill="none" marker-end="url(#ah)"/>
+      <defs><marker id="ah" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F59E0B"/></marker></defs>
+    </svg>
+  </div>
+</section>
+
+<!-- 3. 외교부식: 번호 제목 + (사진 | 남색 이름표 | 회색 패널 체크 목록) 두 줄 -->
+<section class="slide">
+  <div style="position:absolute;left:0;top:0;width:1920px;height:8px;background:var(--navy)"></div>
+  <div style="position:absolute;left:70px;top:40px;display:flex;align-items:center;gap:18px">
+    <div class="xb" style="width:66px;height:66px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:40px">1</div>
+    <div class="b" style="font-size:40px">225년 :</div>
+    <div class="xb" style="font-size:58px;letter-spacing:-0.02em">경고가 기술을 불렀다</div>
+  </div>
+  <div style="position:absolute;left:90px;top:128px;width:1740px;height:2px;background:#9AA6C4"></div>
+  <!-- 1줄 -->
+  <img src="assets/factory.jpg" style="position:absolute;left:0;top:150px;width:230px;height:400px;object-fit:cover" alt="공장">
+  <div class="xb" style="position:absolute;left:230px;top:150px;width:390px;height:400px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:44px;line-height:1.35">식량의 벽<br>하버-보슈법</div>
+  <div style="position:absolute;left:620px;top:150px;width:1300px;height:400px;background:var(--gray);padding:40px 60px;font-size:38px;line-height:1.8;display:flex;flex-direction:column;justify-content:center">
+    <div><span class="chk">✓</span>1909년 하버, 공기 중 질소로 암모니아 합성</div>
+    <div><span class="chk">✓</span>1913년 공장 규모 대량 생산 시작</div>
+    <div class="b res" style="padding-left:44px">➡ 화학 질소비료가 곡물 생산의 한계를 끌어올림</div>
+  </div>
+  <!-- 2줄 -->
+  <img src="assets/wheat.jpg" style="position:absolute;left:0;top:570px;width:230px;height:400px;object-fit:cover" alt="밀밭">
+  <div class="xb" style="position:absolute;left:230px;top:570px;width:390px;height:400px;background:var(--navy2);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:44px;line-height:1.35">생산의 벽<br>녹색혁명</div>
+  <div style="position:absolute;left:620px;top:570px;width:1300px;height:400px;background:var(--gray);padding:40px 60px;font-size:38px;line-height:1.8;display:flex;flex-direction:column;justify-content:center">
+    <div><span class="chk">✓</span>1960년대 다수확 품종·관개·비료 보급</div>
+    <div><span class="chk">✓</span>1970년 볼로그 노벨평화상</div>
+    <div class="b res" style="padding-left:44px">➡ 질소비료로 먹고 사는 인구 <span style="color:var(--blue)">약 절반</span> (Erisman 외, 2008)</div>
+  </div>
+  <div class="src" style="position:absolute;right:40px;bottom:14px;color:#555;opacity:1">사진: 생성 분위기 이미지(실제 현장 아님)</div>
+</section>
+
+<!-- 4. 기획예산처식 3카드: 남색 바탕 + 흰 카드 머리말(전 → 후) + 수치 -->
+<section class="slide navybg">
+  <div class="xb" style="position:absolute;left:0;right:0;top:80px;text-align:center;font-size:60px">AI에도 <span class="cy">‘맬서스의 벽’</span>은 있습니다</div>
+  <div style="position:absolute;left:0;right:0;top:170px;text-align:center;font-size:30px;color:#C9D6FF">늘어나는 수요 ↔ 따라오지 못하는 공급</div>
+  <div class="card" style="position:absolute;left:90px;top:260px;width:560px;height:700px;padding:40px">
+    <div class="xb" style="text-align:center;font-size:44px"><span style="color:#E2483D">전력</span> → 2배 이상</div>
+    <div style="text-align:center;font-size:26px;margin-top:10px;color:#444">전 세계 데이터센터 전력 소비</div>
+    <svg width="480" height="400" viewBox="0 0 480 400" style="margin-top:20px">
+      <rect x="80" y="230" width="110" height="130" fill="#B8C2D8"/><text x="135" y="216" font-family="A2ZB, A2Z 8 ExtraBold" font-size="30" text-anchor="middle" fill="#444">415</text><text x="135" y="392" font-family="A2Z 5 Medium" font-size="24" text-anchor="middle" fill="#444">2024</text>
+      <rect x="290" y="64" width="110" height="296" fill="#14307E"/><text x="345" y="50" font-family="A2Z 8 ExtraBold" font-size="34" text-anchor="middle" fill="#2457D6">945</text><text x="345" y="392" font-family="A2Z 5 Medium" font-size="24" text-anchor="middle" fill="#444">2030 전망</text>
+      <path d="M150 205 C 220 140, 260 100, 280 84" stroke="#F59E0B" stroke-width="6" fill="none"/>
+    </svg>
+    <div class="src" style="text-align:center;color:#555;opacity:1">단위 TWh · IEA 「Energy and AI」(2025)</div>
+  </div>
+  <div class="card" style="position:absolute;left:680px;top:260px;width:560px;height:700px;padding:40px">
+    <div class="xb" style="text-align:center;font-size:44px"><span style="color:#E2483D">데이터</span> → 바닥 우려</div>
+    <div style="text-align:center;font-size:26px;margin-top:10px;color:#444">사람이 쓴 공개 텍스트 데이터</div>
+    <div style="margin:60px auto 0;width:420px;height:300px;border-radius:24px;background:linear-gradient(180deg,#EEF2FB,#DCE4F7);display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <div style="font-size:30px;color:#444">학습에 다 쓰일 수 있는 시점</div>
+      <div class="xb" style="font-size:96px;color:var(--navy)">2026~32</div>
+    </div>
+    <div class="src" style="text-align:center;color:#555;opacity:1;margin-top:120px">Villalobos 외, Epoch AI(2024) 추정</div>
+  </div>
+  <div class="card" style="position:absolute;left:1270px;top:260px;width:560px;height:700px;padding:40px">
+    <div class="xb" style="text-align:center;font-size:44px"><span style="color:#E2483D">검증</span> → 사람의 몫</div>
+    <div style="text-align:center;font-size:26px;margin-top:10px;color:#444">기계가 늘수록 커지는 일</div>
+    <div style="margin-top:60px;display:grid;gap:22px">
+      <div class="b" style="background:#EEF2FB;border-radius:14px;padding:22px;text-align:center;font-size:34px">문제 정의</div>
+      <div class="b" style="background:#EEF2FB;border-radius:14px;padding:22px;text-align:center;font-size:34px">법·윤리 판단</div>
+      <div class="b" style="background:#EEF2FB;border-radius:14px;padding:22px;text-align:center;font-size:34px">최종 책임</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 정책 구조: 3축 머리말 패널 + 하단 남색 요약 띠 -->
+<section class="slide" style="background:linear-gradient(180deg,#F4F6FB,#E9EDF6)">
+  <div style="position:absolute;left:0;top:0;width:1920px;height:8px;background:var(--navy)"></div>
+  <div style="position:absolute;left:70px;top:40px;display:flex;align-items:center;gap:18px">
+    <div class="xb" style="width:66px;height:66px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:40px">2</div>
+    <div class="xb" style="font-size:58px;letter-spacing:-0.02em">경고를 <span class="bl">설계의 입력</span>으로 : 3대 대응 방향</div>
+  </div>
+  <div style="position:absolute;left:90px;top:128px;width:1740px;height:2px;background:#9AA6C4"></div>
+  <div style="position:absolute;left:90px;top:175px;width:1740px;height:620px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px">
+    <div style="background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,40,.12)">
+      <div class="xb" style="background:var(--navy);color:#fff;font-size:42px;text-align:center;padding:30px">① 먼저 찾는다</div>
+      <div style="padding:50px 40px;font-size:36px;line-height:2.4"><span class="chk">✓</span>전력·데이터 수요 점검<br><span class="chk">✓</span>업무별 AI 위험 목록화<br><span class="chk">✓</span>한계선 조기 경보</div>
+    </div>
+    <div style="background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,40,.12)">
+      <div class="xb" style="background:var(--blue);color:#fff;font-size:42px;text-align:center;padding:30px">② 설계를 바꾼다</div>
+      <div style="padding:50px 40px;font-size:36px;line-height:2.4"><span class="chk">✓</span>작고 효율적인 모델 우선<br><span class="chk">✓</span>재생에너지·전력 효율<br><span class="chk">✓</span>데이터 품질 관리</div>
+    </div>
+    <div style="background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,40,.12)">
+      <div class="xb" style="background:#1D8FB8;color:#fff;font-size:42px;text-align:center;padding:30px">③ 다시 시험한다</div>
+      <div style="padding:50px 40px;font-size:36px;line-height:2.4"><span class="chk">✓</span>부서 단위 시범 적용<br><span class="chk">✓</span>실무자 검증 후 확대<br><span class="chk">✓</span>보안·운영 점검 병행</div>
+    </div>
+  </div>
+  <div class="xb" style="position:absolute;left:90px;top:840px;width:1740px;height:110px;border-radius:60px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px">
+    맬서스의 경고 → 하버-보슈의 설계 → <span class="cy" style="margin-left:14px">AI 시대의 검증</span>
+  </div>
+</section>
+
+<!-- 6. 교육부식 마무리: 번호 막대 목록 -->
+<section class="slide navybg">
+  <img src="assets/wheat.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18;filter:grayscale(1)" alt="밀밭">
+  <div class="xb" style="position:absolute;left:0;right:0;top:120px;text-align:center;font-size:66px">걱정은 이렇게 <span style="color:var(--yellow)">미래</span>를 바꿉니다.</div>
+  <div style="position:absolute;left:300px;top:300px;width:1320px;display:grid;gap:30px">
+    <div style="display:flex;height:120px"><div class="xb" style="width:120px;background:var(--navy2);display:grid;place-items:center;font-size:64px;border:2px solid #6E8BE0">1</div><div class="xb" style="flex:1;background:linear-gradient(90deg,#DCE6FA,#fff);color:var(--ink);display:grid;place-items:center;font-size:48px"><span><span class="bl">위험을 먼저</span> 찾아내는 걱정</span></div></div>
+    <div style="display:flex;height:120px"><div class="xb" style="width:120px;background:var(--navy2);display:grid;place-items:center;font-size:64px;border:2px solid #6E8BE0">2</div><div class="xb" style="flex:1;background:linear-gradient(90deg,#DCE6FA,#fff);color:var(--ink);display:grid;place-items:center;font-size:48px"><span><span class="bl">설계를 바꾸는</span> 기술</span></div></div>
+    <div style="display:flex;height:120px"><div class="xb" style="width:120px;background:var(--navy2);display:grid;place-items:center;font-size:64px;border:2px solid #6E8BE0">3</div><div class="xb" style="flex:1;background:linear-gradient(90deg,#DCE6FA,#fff);color:var(--ink);display:grid;place-items:center;font-size:48px"><span><span class="bl">다시 시험하는</span> 사람</span></div></div>
+  </div>
+  <div class="src" style="position:absolute;left:0;right:0;bottom:30px;text-align:center">출처: UN 세계인구전망, IEA 「Energy and AI」(2025), Erisman 외(2008), Villalobos 외(Epoch AI, 2024)</div>
+</section>
+
+</div>
+<script src="deck.js"></script>
+</body>
+</html>

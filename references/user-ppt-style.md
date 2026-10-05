@@ -4,10 +4,34 @@ Use this reference when the user asks for `내 스타일`, `제 PPT 스타일`, 
 
 ## Evidence and authority
 
-- Source: user local work in `C:\Users\a\Desktop\AI 활용사례 전파`
+- Source: user local work, now at `C:\Users\a\Desktop\작업파일(디자인, AI 등)\00_공통자산\06_대화\IDE_Notion\260204 AI 활용사례 전파` (formerly `C:\Users\a\Desktop\AI 활용사례 전파`)
 - Corpus: 21 PPTX files, 1,227 slides, all 16:9
 - Canonical sample after excluding revisions and delivery duplicates: 12 decks, 419 slides
+- Measured anchor deck (2026-10-05): `(전직원 AI 실무활용사례 교육) 2026.1.16\260115 (3안-최종안) 전직원 AI 실무활용사례 교육.pdf`, 1440×810 pt. The numbers in **Measured anatomy** below come from this PDF's pixels and text spans; when they disagree with older prose in this file, the measured values win.
+- Verified browser reproduction: `../assets/style-references/malthus-ai-html/mine.html` and `preview-mine.jpg` (side-by-side comparison with the private original is kept only on the author's machine). The user judged its style extraction correct.
 - This is a learned house style, not a frozen template. A newly supplied deck or explicit direction overrides it.
+
+## Measured anatomy (1440×810 pt source → 1920×1080 px, ×4/3)
+
+| Element | Source | 1920×1080 |
+|---|---|---|
+| Top rail height | 78 pt (9.6% of height) | **104 px** |
+| Rail and arrow fill | `#244DC9` | `#244DC9` |
+| Rail title | Paperlogy 4 Regular 44 pt, white, left 18 pt, vertically centered | 59 px |
+| Rail parenthetical, e.g. `(NotebookLM)` | 36 pt, same line, same color | 48 px |
+| Explanation copy | Paperlogy 4 Regular 36 pt, black, **center-aligned** | 48 px |
+| Emphasis text | `#0067FF` | — |
+| Highlight chip | white text on `#0067FF`, or black text on `#FFFF00` | — |
+| Page number | Paperlogy 4 Regular 18 pt `#9A9A9A`, bottom left | 24 px |
+| Copyright mark | thin circled `c` + spaced `copyright` / `all rights reserved` in Paperlogy 1 Thin, `#0067FF` at low opacity, bottom right | — |
+| Cover / divider fill | `#284BCB` | — |
+
+Repeated grammar the older prose understated:
+
+- The right-hand explanation is a **centered vertical stack**: short statement → thick blue down-arrow on its own line → next statement → arrow → conclusion in `#0067FF`. Each arrow is a block arrow about 70×52 px, never an inline glyph.
+- The evidence (chat screenshot, app capture, chart) sits left at about 55% width inside a thin light-blue 2 px frame on white, with no drop shadow.
+- `들어가기 전에…` style intro slides repeat the rail title as a centered blue SemiBold heading, then centered conversational lines with underlines and one red phrase.
+- The cover is full `#284BCB` with 3–4 large translucent white angular shards (8–22% opacity) at the corners, a 2-line white ExtraBold title about 124 px at left, date and presenter lines beneath, and a 2×3 grid of large rounded square tiles (app icons or images) at right.
 
 ## Visual thesis
 
@@ -19,8 +43,8 @@ For a formal executive or government-report deck, combine this surface style wit
 
 ## Canvas and shell
 
-- 16:9. Use 13.333×7.5 inches for PPTX and 1920×1080 reference pixels for Figma.
-- Default content slide: white canvas with a saturated blue top rail about 70 px high.
+- 16:9. Use 13.333×7.5 inches for PPTX and 1920×1080 reference pixels for Figma and HTML.
+- Default content slide: white canvas with a `#244DC9` top rail **104 px** high (9.6% of slide height). Earlier guidance of about 70 px was too thin and made reproductions look unlike the source.
 - Top-rail title starts about 24 px from the left and is vertically centered.
 - Keep main content inside roughly 48–80 px side margins and below the rail.
 - Use a small page number at bottom left and source/copyright line at bottom right when provenance matters.
@@ -28,8 +52,9 @@ For a formal executive or government-report deck, combine this surface style wit
 
 ## Palette
 
-- primary blue: `#0032C0`
-- action/link blue: `#0167FF`
+- primary blue (rail, arrows, frames): `#244DC9` (measured; older value `#0032C0` is darker than the source)
+- cover/divider blue: `#284BCB`
+- action/link/emphasis blue: `#0067FF`
 - secondary bright blue: `#0066FF`
 - light information panel: `#DCE6F2`
 - white: `#FFFFFF`
@@ -41,11 +66,11 @@ Blue provides the shell and navigation. Yellow marks one phrase the audience mus
 
 ## Typography
 
-Use this family priority without reordering it: `에이투지체 → 페이퍼로지 → KoPubWorld돋움체`. Choose the first family confirmed in the active renderer and preserve the measured size hierarchy. If none is available, do not mutate the user's font installation. Ask the user to install an official desktop TTF/OTF through the operating system's standard UI, or use the closest already-confirmed Korean family after disclosing the substitution. Never use `Noto Sans KR`, `Noto Sans CJK KR`, or Pretendard as the fallback. Map intent to the family's named weights instead of synthetic bold:
+The measured anchor deck is set entirely in **Paperlogy** (`Paperlogy 4 Regular` body and rails, `Paperlogy 8 ExtraBold` cover, `Paperlogy 1 Thin` copyright mark). When reproducing this house look, use Paperlogy first. For other user decks without a measured source, use this family priority without reordering it: `에이투지체 → 페이퍼로지 → KoPubWorld돋움체`. Choose the first family confirmed in the active renderer and preserve the measured size hierarchy. If none is available, do not mutate the user's font installation. Ask the user to install an official desktop TTF/OTF through the operating system's standard UI, or use the closest already-confirmed Korean family after disclosing the substitution. Never use `Noto Sans KR`, `Noto Sans CJK KR`, or Pretendard as the fallback. Map intent to the family's named weights instead of synthetic bold:
 
 - cover title: `에이투지체 7 Bold` or `8 ExtraBold`, 96–125 px on a 1920×1080 Figma reference canvas
 - section divider: `에이투지체 6 SemiBold` or `7 Bold`, about 96 px; allow a 64 px parenthetical/subtitle
-- content-slide top rail: `에이투지체 4 Regular` or `5 Medium`, about 48–59 px
+- content-slide top rail: `4 Regular`, 59 px on the 104 px rail (parenthetical 48 px)
 - main explanatory copy: `에이투지체 4 Regular`, 43–48 px; use 37–43 px for denser comparison slides
 - subhead or callout: `에이투지체 5 Medium` or `6 SemiBold`, 37–48 px
 - screenshot caption and supporting note: 27–32 px
@@ -98,8 +123,8 @@ Choose the pattern that best serves the evidence. Keep the blue rail/footer shel
 ### Evidence left, explanation right
 
 - Use for software walkthroughs and generated results.
-- Give the screenshot or visual about 55–62% of the width.
-- Put one vertically centered explanation block in the remaining column.
+- Give the screenshot or visual about 55–62% of the width, inside a thin 2 px light-blue frame.
+- Put one explanation block in the remaining column, **center-aligned**, built as statement → blue block arrow → statement → arrow → blue conclusion. Do not left-align it as bullet text.
 - A light-blue definition/caution panel may sit below the explanation.
 
 ### Full-width evidence

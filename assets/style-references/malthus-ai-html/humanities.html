@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>맬서스와 AI — 인문 에디토리얼</title>
+<link rel="stylesheet" href="deck.css">
+<style>
+/* 원본: 사용자 인문 PT 원본 「À bout de souffle」「Die Klavierspielerin」「차원 높은 인간에 대하여」
+   숯색 바탕, 왼쪽 위 장 표시 + 전폭 가는 선, 제목은 첫 글자만 청록, 원어 → 번역 인용, 흑백 사진, Inhalt, FIN
+   서체: 조선일보명조(인용·표지·번역), KoPubWorld돋움 Bold/Medium/Light(제목·본문·메타), 라틴 제목은 원본의 굵은 슬래브 세리프 대신 이 PC에 있는 Georgia Bold */
+@font-face { font-family: 'KPB'; src: local('KPB'), local('KoPubWorldDotumBold'); }
+@font-face { font-family: 'KPM'; src: local('KoPubWorldDotum Medium'), local('KoPubWorldDotumMedium'); }
+@font-face { font-family: 'KPL'; src: local('KPL'), local('KoPubWorldDotumLight'); }
+:root { --bg: #1C1D1F; --ink: #F2F0EA; --sub: #AAA9A3; --cyan: #1FA2DA; --rule: #5C5E60; }
+.slide { background: var(--bg); color: var(--ink); font-family: 'KPM'; }
+.serif { font-family: 'ChosunilboNM'; }
+.cy { color: var(--cyan); }
+.chap { position: absolute; left: 60px; top: 34px; right: 60px; font-family: 'ChosunilboNM'; font-size: 44px; color: var(--ink); padding-bottom: 12px; border-bottom: 1.5px solid var(--rule); }
+.chap small { font-size: 28px; color: var(--sub); margin-left: 8px; }
+.ttl { font-family: 'Georgia'; font-weight: 700; font-size: 84px; letter-spacing: -0.01em; display: inline-block; padding-bottom: 6px; border-bottom: 3px solid var(--cyan); }
+.ttl.k { font-family: 'KPB'; font-weight: 400; font-size: 62px; }
+.mark { position: absolute; right: 60px; bottom: 34px; font-family: 'KPL'; font-size: 20px; color: var(--sub); }
+.bw { filter: grayscale(1) contrast(1.05); object-fit: cover; }
+.body { font-size: 42px; line-height: 1.7; }
+.meta { font-family: 'KPL'; font-size: 25px; color: var(--sub); }
+</style>
+</head>
+<body>
+<div class="stage">
+
+<!-- 1. 표지: 흑백 전면 사진 + 어두운 덮개 + 가는 사각 테두리 안 제목 (Die Klavierspielerin 표지 문법) -->
+<section class="slide">
+  <img class="bw" src="assets/wheat.jpg" style="position:absolute;inset:0;width:100%;height:100%" alt="밀밭">
+  <div style="position:absolute;inset:0;background:rgba(18,18,20,.55)"></div>
+  <div style="position:absolute;left:520px;top:330px;width:880px;height:330px;border:2px solid rgba(242,240,234,.85);display:flex;flex-direction:column;align-items:center;justify-content:center">
+    <div class="serif" style="font-size:78px;letter-spacing:.01em">Malthus &amp; the Machine</div>
+    <div class="serif" style="font-size:34px;color:#D8D6CF;margin-top:14px">맬서스 인구론과 AI</div>
+  </div>
+  <div class="meta" style="position:absolute;left:0;right:0;top:700px;text-align:center;font-size:24px">걱정의 쓸모에 관하여 · 발표자</div>
+</section>
+
+<!-- 2. Inhalt: 어두운 사진 위 로마 숫자 목차 -->
+<section class="slide">
+  <img class="bw" src="assets/factory.jpg" style="position:absolute;inset:0;width:100%;height:100%;opacity:.35" alt="공장">
+  <div style="position:absolute;left:0;right:0;top:120px;text-align:center">
+    <div class="serif" style="font-size:60px;font-style:italic;margin-bottom:46px">Inhalt</div>
+    <div class="serif" style="font-size:38px;line-height:2.05">
+      I. 맬서스에 관해<br>II. 기하급수와 산술급수<br>III. 식량의 벽을 옮긴 사람들<br>IV. 기계의 벽<br>V. 토론
+    </div>
+  </div>
+</section>
+
+<!-- 3. 인용 경첩: 원어 위, 번역 아래, 핵심어만 청록 -->
+<section class="slide">
+  <div class="chap">I. 맬서스에 관해<small>『인구론』(1798) 제1장</small></div>
+  <div style="position:absolute;left:0;right:0;top:250px;text-align:center">
+    <div class="serif" style="font-size:52px;line-height:1.5;color:#E8E6DF">Population, when unchecked, increases in a <span class="cy">geometrical</span> ratio.<br>Subsistence increases only in an <span class="cy">arithmetical</span> ratio.</div>
+    <div style="width:1100px;height:1.5px;background:var(--rule);margin:40px auto"></div>
+    <div class="serif" style="font-size:60px;line-height:1.55">인구는 억제되지 않으면 <span class="cy">기하급수</span>로 늘어난다.<br>생존 수단은 <span class="cy">산술급수</span>로만 늘어날 뿐이다.</div>
+    <div class="meta" style="margin-top:40px">T. R. Malthus, <i>An Essay on the Principle of Population</i>, 1798</div>
+  </div>
+  <div class="mark">3</div>
+</section>
+
+<!-- 4. 인물·사건 프로필: 흑백 사진 왼쪽, 첫 글자 청록 제목 + 짧은 분석 줄 -->
+<section class="slide">
+  
+  <img class="bw" src="assets/factory.jpg" style="position:absolute;left:0;top:0;width:760px;height:1080px" alt="공장">
+  <div style="position:absolute;left:460px;top:0;width:300px;height:1080px;background:linear-gradient(90deg,rgba(28,29,31,0),var(--bg))"></div>
+  <div class="meta" style="position:absolute;left:30px;top:1030px;font-size:20px">이미지: 생성 분위기 사진(실제 오파우 공장 아님)</div>
+  <div style="position:absolute;left:820px;top:130px;width:1040px">
+    <div class="ttl"><span class="cy">H</span>aber–<span class="cy">B</span>osch</div>
+    <div class="body" style="margin-top:44px">
+      1909년 하버, 공기 중 질소로 암모니아 합성<br>
+      1913년 보슈, 공장 규모의 대량 생산<br>
+      화학 질소비료 → 곡물 생산의 한계선이 이동<br>
+      세계 인구의 <span class="cy">약 절반</span>이 이 질소로 먹고 산다는 추정
+    </div>
+    <div style="margin-top:50px;font-size:42px;line-height:1.6;padding-left:26px;border-left:3px solid var(--cyan)">
+      경고는 틀려서 사라진 것이 아니라,<br><span class="serif" style="font-size:48px">벽을 옮기는 일의 이유가 되었다.</span>
+    </div>
+    <div class="meta" style="margin-top:30px">Erisman et al., “How a century of ammonia synthesis changed the world”, <i>Nature Geoscience</i>, 2008</div>
+  </div>
+  <div class="mark">4</div>
+</section>
+
+<!-- 5. 해석의 갈림길: 두 읽기를 가운데 세로선으로 (차원 높은 인간 6번 문법) -->
+<section class="slide">
+  <div class="chap">II. 기하급수와 산술급수<small>두 가지 읽기</small></div>
+  <div style="position:absolute;left:959px;top:200px;width:1.5px;height:560px;background:var(--rule)"></div>
+  <div style="position:absolute;left:0;width:960px;top:300px;text-align:center">
+    <div class="serif" style="font-size:44px;color:#D8D6CF">“Was Malthus wrong?”</div>
+    <div class="serif" style="font-size:68px;line-height:1.45;margin-top:30px">맬서스는<br><span class="cy">틀렸는가</span>?</div>
+  </div>
+  <div style="position:absolute;left:960px;width:960px;top:300px;text-align:center">
+    <div class="serif" style="font-size:44px;color:#D8D6CF">“Was Malthus useful?”</div>
+    <div class="serif" style="font-size:68px;line-height:1.45;margin-top:30px">맬서스는<br><span class="cy">쓸모 있었는가</span>?</div>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:840px;text-align:center;font-size:42px;color:#D8D6CF">예언으로 읽으면 실패, 경고로 읽으면 설계의 출발점</div>
+  <div class="mark">5</div>
+</section>
+
+<!-- 6. 근거 장면: 흑백 사진 오른쪽, 수치 한 줄만 청록 강조 -->
+<section class="slide">
+  <div class="chap">IV. 기계의 벽<small>데이터센터 전력 수요</small></div>
+  <img class="bw" src="assets/datacenter.jpg" style="position:absolute;left:1080px;top:150px;width:840px;height:930px" alt="데이터센터">
+  <div style="position:absolute;left:110px;top:220px;width:900px">
+    <div class="ttl k"><span class="cy">기</span>계에게도 한계선이 있는가</div>
+    <div class="serif" style="font-size:96px;margin-top:70px;line-height:1.1">415 <span style="font-size:40px;color:var(--sub)">TWh · 2024</span></div>
+    <div class="serif" style="font-size:96px;margin-top:20px;line-height:1.1"><span class="cy">945</span> <span style="font-size:40px;color:var(--sub)">TWh · 2030 전망</span></div>
+    <div class="body" style="margin-top:50px">식량 대신 전력, 인구 대신 연산.<br>맬서스의 문장은 주어만 바뀐 채 다시 읽힌다.</div>
+    <div class="meta" style="margin-top:34px">IEA, <i>Energy and AI</i>, 2025 · 전 세계 데이터센터 전력 소비</div>
+  </div>
+  <div class="mark">6</div>
+</section>
+
+<!-- 7. 토론: 번호 질문 (Klavierspielerin 토론 장면 문법) -->
+<section class="slide">
+  <div class="chap">V. 토론</div>
+  <div style="position:absolute;left:0;right:0;top:210px;text-align:center;font-size:46px;line-height:1.6">
+    <div class="serif" style="font-size:50px">1</div>
+    걱정은 언제 ‘예언’이 되고, 언제 ‘설계의 입력’이 되는가?
+    <div class="serif" style="font-size:50px;margin-top:40px">2</div>
+    하버-보슈법이 남긴 질소 오염은, <span class="cy">다음 맬서스</span>의 몫인가?
+    <div class="serif" style="font-size:50px;margin-top:40px">3</div>
+    AI의 한계선을 옮기는 일은 누구의 책임인가?
+  </div>
+  <div class="mark">7</div>
+</section>
+
+<!-- 8. 끝장: 흑백 사진 위 FIN -->
+<section class="slide">
+  <img class="bw" src="assets/datacenter.jpg" style="position:absolute;inset:0;width:100%;height:100%;opacity:.4" alt="데이터센터">
+  <div class="serif" style="position:absolute;left:0;right:0;top:400px;text-align:center;font-size:200px;letter-spacing:.04em">FIN</div>
+</section>
+
+</div>
+<script src="deck.js"></script>
+</body>
+</html>

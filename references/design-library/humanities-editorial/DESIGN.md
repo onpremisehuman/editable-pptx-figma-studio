@@ -1,6 +1,23 @@
 # Humanities editorial seminar
 
-Source inspiration: four university presentations created by the user and stored in `00 디자인, 문서 등 레퍼런스/정솔현 PT` (`젠더불평등`, `차원 높은 인간에 대하여`, `피아노치는여자`, `A bout de souffle`). They are user local work. This contract is an agent-authored synthesis of their shared visual and narrative grammar, not a copy of any one deck.
+Source inspiration: four university presentations created by the user, now stored in `작업파일(디자인, AI 등)/00_공통자산/03_레퍼런스/정솔현 PT` (formerly `00 디자인, 문서 등 레퍼런스/정솔현 PT`; `젠더불평등`, `차원 높은 인간에 대하여`, `피아노치는여자`, `A bout de souffle`). They are user local work. This contract is an agent-authored synthesis of their shared visual and narrative grammar, not a copy of any one deck.
+
+Verified browser reproduction (2026-10-05): `../../../assets/style-references/malthus-ai-html/humanities.html` and `preview-humanities.jpg`. The user judged its style extraction correct. Render the sources with PowerPoint `Presentation.Export(dir, "PNG")` when `SaveAs` PDF fails on decks with embedded media.
+
+## Measured source grammar (2026-10-05, read this before the prose below)
+
+These traits recur across `À bout de souffle` and `Die Klavierspielerin` and were missing or too weak in earlier reproductions:
+
+- **Type is larger than a typical editorial deck.** On 1920×1080: chapter label 44 px, quotation 52–60 px (original-language line about 52 px, Korean reading about 60 px), analytical body about 42 px, Latin profile title about 84 px, metadata 25 px. The older 26–32 px body range below produced sparse, under-scaled slides.
+- **Chapter header**: a serif label such as `I. 작가에 관해` at top-left (left 60 px), optional smaller grey sub-label on the same line, and a 1.5 px grey rule spanning the full content width beneath it.
+- **First-letter accent titles**: in profile/topic titles only the first letter of each major word is cyan (`Lumiere Brothers`, `Politic des auteur`, `작가주의`), followed by a cyan underline under the title, not under the whole slide.
+- **Edge-bleed profile scene**: the grayscale portrait/still is pinned to the left edge at full slide height (about 40% width) and fades into the charcoal ground with a horizontal gradient; text column starts right of it. Do not put the photo in a centered frame.
+- **Quotation hinge**: original-language serif line(s) on top with the contested word in cyan, a thin 1.5 px rule about 1100 px wide, Korean serif reading below with the matching word in cyan, then quiet source metadata.
+- **Atmospheric cover**: full-bleed dimmed still, a thin light rectangular keyline holding the title (often an italic or script Latin title) and a small Korean subtitle.
+- **`Inhalt` contents**: italic serif `Inhalt` heading and centered Roman-numeral list over a heavily dimmed image.
+- **Close**: numbered discussion questions (centered numeral above each question), then a full-bleed dimmed image with a large serif `FIN` (not `감사합니다`).
+- Canvas measured near `#1C1D1F`; cyan accent near `#1FA2DA`.
+- The heavy slab Latin display face used in the sources may be missing; disclose the substitute (e.g. Georgia Bold) rather than silently switching to sans.
 
 ## Visual thesis
 
@@ -80,13 +97,15 @@ Use exact installed families; do not simulate weight with a bold switch. `조선
 - body, annotation, and caption: `KoPubWorld돋움체 Medium`
 - quiet metadata: `KoPubWorld돋움체 Light`
 
-Starting sizes on a 1920×1080 or 1280×720-equivalent canvas:
+Installed family names on the user's PC: `ChosunilboNM` (조선일보명조) and `KoPubWorldDotum` with Bold/Medium/Light styles. In HTML, Chrome may not resolve `KoPubWorldDotum Bold` as a family; declare `@font-face { font-family: 'KPB'; src: local('KoPubWorldDotum Bold'); }` (same for Medium/Light) instead of copying font files.
+
+Starting sizes on a 1920×1080 canvas (raised 2026-10-05 after measuring the sources; the earlier body range of 26–32 px was too small):
 
 - deck title: 64–84 px
-- slide title: 42–54 px
-- hinge statement or quotation: 44–68 px
-- body: 26–32 px
-- source/caption: 18–22 px
+- chapter label: about 44 px; slide/profile title: 62–84 px
+- hinge statement or quotation: 52–68 px
+- body: 38–44 px
+- source/caption: 22–26 px
 
 Foreign-language text may be 10–15% smaller than its Korean interpretation, but it must remain readable. Avoid center-aligned paragraphs longer than four lines.
 
