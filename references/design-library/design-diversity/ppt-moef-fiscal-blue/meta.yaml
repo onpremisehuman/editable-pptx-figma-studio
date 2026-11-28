@@ -1,0 +1,109 @@
+slug: ppt-moef-fiscal-blue
+display_name: 재정 블루 시네마틱 브리핑
+track: ppt
+family: korea-gov-cinematic-briefing
+category: premium
+reference_mode: exact_document
+spec_version: v5
+version: v5
+pack_id: moef-2027-briefing-v5
+summary: "재정·경제 부처 합동 업무보고의 문법을 그대로 옮긴 네이티브 템플릿. 다크 네이비 표지·동심원 간지, 검정 헤더바에 노란 키워드, 흰 패널 위 하늘·teal·퍼플 필 헤더, 드롭핀 리본 타임라인·3패널 단색 라인 차트·기회/도전 쌍원·기울어진 메모 배지, 예산 총괄표와 분야별 배분 막대를 담았다. 가상 기관 '재정미래부' 시나리오로 된 .pptx 19장."
+axes:
+  color: multi
+  type: mixed
+  layout: hybrid
+  space: medium
+  motion: minimal
+template: template.pptx
+template_slides: 19
+fonts:
+  - { name: Pretendard, license: OFL-1.1, url: "https://github.com/orioncactus/pretendard" }
+  - { name: Noto Serif KR, license: OFL-1.1, url: "https://fonts.google.com/noto/specimen/Noto+Serif+KR" }
+substitutions:
+  fonts:
+    - "Malgun Gothic(원본 본문·제목 전체) → Pretendard (Black/Bold/Medium/Regular/Light)"
+    - "표지·마무리의 붓글씨 大(원본 이미지 글자) → 사용자 결정으로 大 강조 제거, 한글 문장(Pretendard)으로 대체"
+    - "간지 로마숫자 Ⅰ·Ⅱ(원본 세리프풍) → Noto Serif KR Regular"
+  user_decisions:
+    - "사용자 결정으로 大 강조 제거 — 표지·서사 장 부제·마무리의 노란 단일 한자를 일반 한글 문장(Pretendard, 주변과 같은 흰색·노란 키워드 문법)으로 교체"
+  names:
+    - "기획재정부 → 재정미래부(가상), 국세청 → 세입관리청(가상), 조달청 → 공공조달청(가상), 관세청 → 제외(3기관 구성)"
+    - "공식 슬로건 → '2027년 예산안, 미래에 대담하게'(원본 문형과 겹치지 않게 재작성)"
+    - "마무리 다짐 → '미래에 대담하게 / 집행 성과로 답하겠습니다 / 함께 뛰는 세 기관'(원본 종결 문형 미사용)"
+    - "슬라이드 5·6 문구(필 헤더·결론·분면 문장)는 원본 문장과 겹치지 않게 재작성, 쌍원 라벨 '도전' → '위험'"
+    - "슬라이드 4·13·14·15·17·18 본문 항목(약 60줄)과 섹션명을 원본 어휘가 남지 않는 가상 정책 문장으로 전면 재작성(항목 수·줄 길이·강조 위치 유지), pdftotext 원문 대비 어절 바이그램 스캔으로 잔존 0건(일반어 제외) 확인"
+    - "핵심 실행과제 번호는 1·2·3 연속(6대 방향 중 1~3을 원형화, 4~6은 같은 원형을 복제해 사용)"
+    - "'국정과제 NN' 태그 → '중점과제 NN'"
+    - "모든 수치·사업명은 가상 시나리오(2027년 예산안 742.0조원)로 교체"
+  visuals:
+    - "원본 사진(패널 배경·원형 콜라주) → 흰→회청 그라디언트 사진 슬롯"
+    - "원본 픽토그램 아이콘(드롭핀·헤더) → 도형 조합 선화 글리프 6종"
+    - "원본 SNS·문서 캡처 이미지 → 네이티브 막대 목록·칩 그리드"
+    - "원본에 없는 네이티브 표 1장(예산 총괄표)과 히어로 막대 1장은 같은 문법(흰 패널+필 헤더+헤어라인)으로 확장"
+source_pdf: _workspace/premium10v2/pdf/moef.pdf
+source_sha256: c1c5d31aa1e8cbb9d58e416dd553f86ae67ebd11a4cfe9ef8af9a649bb78ede0
+source_pages: 19
+mirror_plan:
+  source_pages: 19
+  source: "재정·경제 부처 및 소속청 2026년 합동 업무보고 (요약 PPT, 2025.12.11)"
+  pages_src: "_workspace/premium10v3/pages_src/moef/p-01.png ~ p-19.png"
+  v3_slots_kept: { cover: p-01, agenda: p-02, section-divider: p-03, key-message: p-04, chart: p-05, diagram: p-06, cards: p-09, comparison: p-12, narrative: p-07, closing: p-19 }
+  v5_slide_to_source:
+    "01 cover": p-01
+    "02 agenda": p-02
+    "03 section-divider": p-03
+    "04 milestone-ribbon": p-04
+    "05 three-panel-line-chart": p-05
+    "06 opportunity-challenge-circles": p-06
+    "07 policy-memo-badges": p-07
+    "08 section-divider-2": p-08
+    "09 total-spending-impact": "p-05 확장(헤드라인 수치 확대)"
+    "10 sector-allocation-hero-bar": "p-06 미니막대 규칙 확장"
+    "11 budget-summary-table": "확장(원본 표 없음)"
+    "12 section-divider-3": p-08
+    "13 pill-panel-workhorse": p-09
+    "14 four-tier-bands": p-12
+    "15 three-column-reform": p-14
+    "16 agency-divider": p-15
+    "17 agency-numbered-bars": p-16
+    "18 agency-hub-quadrants": p-18
+    "19 closing": p-19
+omitted_pages:
+  - page: p-10
+    content: "잠재성장률 반등 — 좌 사진 스트립 3단 + 우 과제 태그 2패널"
+    reason: "좌측 절반이 실사 사진 스트립이라 권리상 사진 슬롯만 남는다. 남는 문법(필 헤더 패널·과제 태그·외곽선 박스)은 13번(p-09)과 15번(p-14)에 이미 담겨 중복이다."
+  - page: p-11
+    content: "민생안정 2×2 사다리꼴 탭 패널(패널마다 사진 배경)"
+    reason: "같은 민생 주제를 14번(p-12, 4단 밴드)이 맡아 주제가 겹친다. 4개 패널 모두 사진 배경에 의존해 사진을 빼면 시그니처가 남지 않는다."
+  - page: p-13
+    content: "국부 창출 2×2 패널 + 가운데 사진 콜라주 원"
+    reason: "가운데 원 + 4분면 문법이 18번(p-18, 허브 원 4분면)과 같아 중복이다. 가운데 원이 실사 사진 콜라주라 권리상 재현할 수 없다."
+  - page: p-17
+    content: "관세청 업무보고 — 색 헤더바 2×2 분면"
+    reason: "가상 3기관 구성(관세청 대응 기관 제외, substitutions 참고)에 따른 비선택이다. 소속기관 요약 문법은 17번(p-16)·18번(p-18)이 대표한다."
+v5_observation_corrections:
+  - "헤더 키워드는 원본에서 노란 '글자색'(#FFFF00)이다 — v3 명세의 '노란 형광 사각형 + 검정 글자'는 원본과 다르므로 v5에서 바로잡음"
+  - "본문 배경은 원본에서 다크 네이비 + 흰 패널 부유형이다(오프화이트 전면 플레이트는 p-04에만)"
+  - "p-12 밴드는 원본 4단이다(v3 명세 5단 → 4단으로 정정)"
+  - "목차 불릿은 원본 회색 구슬이다(v3 명세의 sky→purple 그라디언트 정정)"
+sources:
+  - title: 기획재정부·국세청·관세청·조달청 2026년 합동 업무보고 (요약 PPT, 2025.12.11)
+    url: https://mofe.go.kr/com/cmm/fms/FileDown.do?atchFileId=ATCH_000000000030560&fileSn=3
+    type: official
+license: 원자산은 각 출처 라이선스를 따름. 본 팩이 배포하는 것은 디자인 명세·토큰·가상 콘텐츠 템플릿이며 원자산 사본이 아님. 실제 기관명·로고·정부 상징·사진·공식 슬로건은 넣지 않았다.
+source_depth: full
+status: pass
+changelog:
+  - date: 2026-05-24
+    version: v3
+    changes: ["원본 19페이지 → 10슬롯 1:1 미러 명세"]
+  - date: 2026-11-28
+    version: v5
+    changes:
+      - "네이티브 template.pptx 19장(마스터 레이아웃 4종, 네이티브 차트 6개·표 1개, 발표자 노트)"
+      - "v3 미러 슬롯 10개 전부 포함 + p-08·p-14·p-15·p-16·p-18 미러와 예산 장 3장 확장"
+      - "원본 이미지 재정독으로 헤더 키워드(노란 글자)·본문 배경·밴드 수·목차 불릿 관찰값 정정"
+      - "fidelity 반려 수리: 슬로건·마무리·슬라이드5·6 문구 재작성, 중점과제 번호 1·2·3 연속, source_sha256·source_pages 추가"
+      - "재판정 수리: 슬라이드 15·17·18(및 4·13·14) 본문 전면 재작성, 원문 어절 스캔 통과"
+      - "사용자 결정: 노란 大 단일 한자 강조 제거(표지·7·19장), prompt·tokens의 大 시그니처 서술 삭제"
+qa: {check_pack: pass, powerpoint_open: pass, visual_review: pass, fidelity: pass, fidelity_score: 26, verdicts_ref: "_workspace/renewal_v5/_fidelity/verdicts.json"}

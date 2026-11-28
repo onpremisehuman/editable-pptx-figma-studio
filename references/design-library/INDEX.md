@@ -43,6 +43,12 @@ A user-supplied `DESIGN.md`, screenshot, brand guide, or named house style overr
 
 If two contracts both fit, pick by evidence type, not personal taste. Do not merge more than two contracts in one deck. Within one slide, use one contract only.
 
+## Design Diversity deck packs (60, with native templates)
+
+[design-diversity/INDEX.md](design-diversity/INDEX.md) holds 60 further deck styles vendored from **Design Diversity** by Design Diversity contributors (GitHub `epoko77-ai/design-diversity`, MIT, https://design-diversity.vercel.app/). Each pack is a full spec (`DESIGN.md`), tokens, and an editable native `template.pptx` of about 20 slides under `assets/design-library/design-diversity/<slug>/`. The templates are not committed to this repository; `python scripts/fetch_design_diversity_templates.py` fetches them from the original repository and verifies their hashes.
+
+Open that index when the ten contracts above do not fit, when the user asks for a wider choice or names a pack, or when a ready template would save a build from scratch — consulting and IR decks, keynotes, engineering diagrams, infographic reports, editorial and brand books, and presentation-style ministry briefings. The packs keep their own fonts and palettes; the differences from this library's defaults, and the attribution to keep, are stated in that index.
+
 ## Korean font gate
 
 Contracts map typography to the user's installed Korean families. Use the exact named family for every weight. Most contracts use `에이투지체 8 ExtraBold`, `에이투지체 6 SemiBold`, and `에이투지체 4 Regular`; `AI Visual How-to` uses `비트로 코어 TTF` with `Paperlogy 8 ExtraBold`, `Paperlogy 6 SemiBold`, and `Paperlogy 4 Regular`; `Humanities` uses `조선일보명조` Regular for its serif axis and the exact `KoPubWorld돋움체` Light, Medium, and Bold family names for its sans-serif axis. Never synthesize bold for `조선일보명조`, choose a generic family, or use Pretendard as a silent fallback. Verify installation in the active PowerPoint/Figma renderer before delivery.
@@ -86,3 +92,4 @@ Use generated images only for atmosphere, replaceable hero art, or isolated text
 - selected source slugs: `ibm`, `wired`, `apple`, `together.ai`, `wise`, `claude`, `hp`, `nvidia`; `AI Visual How-to` is a user-workflow-derived independent contract; `Humanities` is an independent contract distilled from four user-authored university decks (149 slides total)
 - adaptation date: 2026-08-10
 - adaptation author: Codex agent, for the user's editable PPTX/Figma slide workflow
+- `design-diversity/`: third-party work, not an adaptation. 60 PPT packs from [Design Diversity](https://design-diversity.vercel.app/) ([epoko77-ai/design-diversity](https://github.com/epoko77-ai/design-diversity), Copyright (c) 2026 Design Diversity contributors, MIT), copied unmodified at commit `a9c6336` on 2026-11-28 by Claude Code at the user's request. License text: [design-diversity/LICENSE](design-diversity/LICENSE)

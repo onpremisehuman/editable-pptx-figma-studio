@@ -1,0 +1,81 @@
+slug: ppt-motie-slogan-infographic
+display_name: 정부 부처 슬로건 인포그래픽
+track: ppt
+family: korea-gov-slogan-deck
+category: premium
+reference_mode: exact_document
+spec_version: v5
+summary: "한국 정부 부처 업무보고 PPT의 시각 문법 미러 템플릿(문구는 전부 새 가상 문장). 화면을 지배하는 한 줄 슬로건(강조 음절 골드), 인용부호로 감싼 정책방향 인트로, 네이비 풀스크린과 페일블루 본문의 교대, 블루 칩 카드, 한반도·세계지도 핀 인포그래픽, 반원 호 글로우 다이어그램. 차트 없이 문장 속 굵은 숫자로 정량을 말한다. 가상 기관 '산업미래부' 기준 네이티브 .pptx 20장."
+axes:
+  color: navy-mono-with-gold-cyan-accent
+  type: slogan-driven (calligraphy → Pretendard Black)
+  layout: centered-slogan + chip-card-grid + map-pin-infographic
+  space: generous-breathing-slogan-dominant
+  motion: none
+keywords:
+  - fullscreen-slogan-deck
+  - quote-marks-policy-intro
+  - korea-map-6pin
+  - world-map-6pin-3color
+  - arc-diagram-center-glow-cyan-yellowgreen
+  - breakwater-3col-3item
+  - isometric-industrial-zones
+  - torn-paper-two-panel
+  - blue-chip-card
+  - no-chart-bold-number-in-sentence
+  - government-business-report
+  - korean-policy-deck
+  - native-pptx-template
+source_pdf: _workspace/premium10v2/pdf/motie.pdf
+source_sha256: 41e10991165c6cc077c172cd366e106c2d4567d3fcdee6c9e2e065bd81038de8
+source_pages: 22
+sources:
+  - title: 산업통상부 2026년 업무보고 PPT (22p, 한컴오피스 PDF 출력)
+    url: https://files-scs.pstatic.net/2025/12/21/eKTz2KVN9r/2026년 산업통상부 업무보고 PPT.pdf
+    type: official
+    notes: 1차 출처. v5는 원본 페이지 이미지 22장(_workspace/premium10v3/pages_src/motie/p-01~22.png)을 직접 재관찰하고 픽셀로 실측함.
+  - title: visual_spec/motie.json · motie_notes.md (실측 사양 v3)
+    url: file:_workspace/premium10v3/visual_spec/
+    type: internal-analysis
+    notes: page 1:1 mirror plan. v5에서 오류 3건 정정(아래 observation_corrections).
+observation_corrections_v5:
+  - "p-04 하단 경고문은 적색(#EC3C4C 실측). v3의 '적색 0건'은 오류 → 경고문 1줄에만 단발 사용"
+  - "p-18 세계지도 라벨은 블루 #125AA2 · 그린 #068A4E · 오렌지 #F6A206 3색. v3의 '일본 핀만 핫핑크 #E91E63'은 원본에 없음 → 미사용"
+  - "p-20 방파제는 3열 × 3항목(칩 3 + 검은 카드 3). v3의 '3+2 비대칭'은 오류 → 3×3으로 미러"
+  - "카드 헤더 네이비 #143454, 다크 소제목 시안 #20D0F8 실측값 추가(같은 계열 명도 단계)"
+rights_substitutions:
+  - "기관명: 원본 부처 → 가상 '산업미래부'. 정부 상징 원형 워드마크 → 링+점 가상 마크"
+  - "슬로건·헤드라인·라벨·본문 전부(v5 fidelity 반려 F7 수리): 원본 문형과 어휘가 남지 않는 새 가상 시나리오로 다시 씀. 3대 과제 = 생산도시 분산 / 데이터로 도는 공장 2.0 / 수출 판로 다변화(連 무역회랑). 자리·길이·강조 위치만 유지"
+  - "실존 사업명·연합체명·역사 인물 명언 → 가상 명칭('공정데이터 공동창고' 등)과 가상 인물 인용(주물 장인 오세윤, 『작업 노트』)"
+  - "브레드크럼 접두어 '정책방향' → '실행과제'. 실제 인물·행사 사진 → 톤 그라디언트 이미지 슬롯(캡션 '이미지 교체 · …')"
+  - "원본 붓글씨 슬로건 서체(유료) → Pretendard Black. 한자 강조(新)는 Noto Serif KR Black(Pretendard에 한자 글리프 없음)"
+v3_slot_coverage:
+  "1 cover_fullscreen_slogan": [1]
+  "2 agenda_achievement_threat_3block": [2, 3, 4]
+  "3 section_slogan_plus_3directions": [5, 6]
+  "4 policy1_intro_plus_diagnosis": [7]
+  "5 policy1_body_5label_plus_map_plus_checklist": [8, 9, 10]
+  "6 policy2_intro_plus_arc_diagram_glow": [11, 12]
+  "7 policy2_body_three_layer_card_grid": [13, 14]
+  "8 policy3_intro_plus_world_map_plus_2panel": [15, 16, 17]
+  "9 k_industry_breakwater": [18]
+  "10 closing_assembly_plus_quote_strip": [19, 20]
+original_pages_omitted:
+  - { page: 8, reason: "퍼즐 형태 사진 2-패널 — 사진 의존도가 높아 네이티브 재현 가치 낮음, 20장 상한" }
+  - { page: 16, reason: "인프라 4카드 다크 밴드 — 13번 카드 문법의 4열 변형으로 대체 가능(prompt.md 6절), 20장 상한" }
+chart_inventory:
+  native_charts: 0
+  native_tables: 2
+  diagrams: [policy-directions-hub, korea-map-pins, isometric-zones, arc-diagram-glow, world-map-pins, breakwater-3col, diagnosis-split]
+  decision: "원본 22장 차트 0건 — 12절(원본 충실도 우선)에 따라 차트를 추가하지 않음. 표는 원본 행·셀 문법(p-02 헤어라인 5열, p-19 라벨+흰 셀)을 네이티브 표로 구현"
+license: >-
+  본 팩이 배포하는 것은 디자인 명세·토큰·가상 콘텐츠 템플릿이며, 원본 부처의 로고·상징·슬로건·사진 사본을 포함하지 않는다.
+  원본 슬로건 문구는 정부 슬로건이므로 변형·상업적 도용을 금지한다. 본 팩은 시각 양식만 재현한다.
+source_depth: full
+status: pass
+template: template.pptx
+template_slides: 20
+fonts:
+  - { name: Pretendard, license: OFL-1.1, url: "https://github.com/orioncactus/pretendard" }
+  - { name: Noto Serif KR, license: OFL-1.1, url: "https://fonts.google.com/noto/specimen/Noto+Serif+KR", note: "한자 강조 런 전용" }
+qa: {check_pack: pass, powerpoint_open: pass, visual_review: pass, fidelity: pass, fidelity_score: 25, verdicts_ref: "_workspace/renewal_v5/_fidelity/verdicts.json"}

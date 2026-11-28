@@ -1,0 +1,59 @@
+slug: ppt-epoch-premium-keynote
+display_name: Epoch 프리미엄 키노트
+track: ppt
+family: epoch-corporate
+category: premium
+summary: 창립 기념·장기 비전 발표용 연대기 키노트 — 딥 슬레이트 위 Newsreader 세리프 헤드라인과 1pt 룰, cool steel 한 점. 시그니처는
+  에포크 룰러(시대 눈금자)와 거대 윤곽 세리프 숫자이며, 표지·간지·히어로 차트·한 문장·클로징에 변주해 반복한다. 네이티브 .pptx 템플릿 20장 포함.
+axes:
+  color: dark
+  type: mixed
+  layout: centered
+  space: balanced
+  motion: subtle
+diagram_kit: 연대기=시간 비례 시대 폭 + 에포크 룰러 위아래 교차 사건 / 히어로 차트=30막대 시대별 명도 단계 + 최신 1막대 steel + 룰러 축 / 가치사슬=값
+  비례 띠 + 묶음 브래킷 / 퍼널=√값 비례 폭 + 전환율 / 매트릭스=1pt 십자축 + √값 버블 / 체계도=비전 열 → 척추선 → 룰 구획 축 행 / 로드맵=2026–2035
+  룰러 + 단계 브래킷 + 과제 막대 / 판독 패널=라벨·큰 수치·설명(박스·색띠 없음)
+pages:
+- id: cover
+  label: 표지
+  kind: cover
+- id: agenda
+  label: 목차
+  kind: agenda
+- id: body
+  label: 핵심 본문
+  kind: body
+- id: chart
+  label: 데이터 차트
+  kind: chart
+- id: comparison
+  label: 비교 매트릭스
+  kind: comparison
+- id: timeline
+  label: 로드맵 타임라인
+  kind: timeline
+- id: closing
+  label: 클로징
+  kind: closing
+sources:
+- title: Free Keynote Templates — Epoch premium (Design Shack)
+  url: https://designshack.net/articles/inspiration/free-keynote-templates
+  type: article
+license: 원자산은 각 출처 라이선스를 따름. 본 팩이 배포하는 것은 디자인 명세·토큰이며 원자산 사본이 아님. 브랜드 영감은 brand_inspiration로만
+  참고하며 독점 폰트는 오픈 폰트로 대체한다.
+reference_mode: style_synthesis
+source_depth: partial
+spec_version: v5
+status: pass
+template: template.pptx
+template_slides: 20
+template_scenario: 가상 미디어·출판 그룹 '청람미디어그룹' 창립 30주년 비전 발표 — 연대기·대표 작품·독자 데이터·다음 시대 전략(인물·작품·수치 모두 가상)
+fonts:
+- { name: Newsreader, license: OFL-1.1, url: "https://fonts.google.com/specimen/Newsreader" }
+- { name: Noto Serif KR, license: OFL-1.1, url: "https://fonts.google.com/noto/specimen/Noto+Serif+KR" }
+- { name: Pretendard, license: OFL-1.1, url: "https://github.com/orioncactus/pretendard" }
+font_substitution:
+- { original: Inter, replaced_with: Pretendard, reason: "v5 폰트 규칙(Inter → Pretendard)" }
+- { original: "Pretendard Medium (한글 헤딩)", replaced_with: Noto Serif KR, reason: "세리프 헤드라인 정체성 강화 — 한글도 세리프로 짝" }
+qa: {check_pack: pass, powerpoint_open: pass, visual_review: pass}

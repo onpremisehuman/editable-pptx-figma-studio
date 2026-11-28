@@ -1,0 +1,23 @@
+slug: ppt-korea-policy-navy
+display_name: 한국 정책보고서 네이비
+track: ppt
+family: korea-policy
+summary: 정부·공공기관 정책 추진계획 브리핑 — 12% 네이비 헤더바와 □ ○ - ※ 개조식 위계는 그대로 두고, 시그니처 '추진 체계 격자'(4대 전략 × 12대 과제 4×3 칸, 대표 과제만 블루)를 표지·간지·목표·과제 정의서·거버넌스·뒤표지에 변주한다. 전면 네이비 표지·뒤표지, 60% 네이비 간지, Thin 거대 숫자 쇼피스 3장(30%·9,800억 원·3.4조 원), 네이비 장과 흰 장의 교차 리듬. 레드·그린은 방향 의미로만. 네이티브 .pptx 템플릿 20장 포함.
+axes: { color: navy-krds-signal, type: numbered-hierarchy, layout: strict-grid, space: balanced, motion: none }
+sources:
+  - { title: "KRDS — 디지털플랫폼정부 디자인시스템", url: "https://www.krds.go.kr/", type: official }
+  - { title: "대한민국 정책브리핑 — 정책자료", url: "https://www.korea.kr/archive/expDocMainList.do", type: official }
+license: "원자산은 각 출처 라이선스를 따름. 본 팩이 배포하는 것은 디자인 명세·토큰이며 원자산 사본이 아님."
+source_depth: full
+status: pass
+spec_version: v5
+template: template.pptx
+template_slides: 20
+scenario: "가상 기관 '디지털산업진흥청'의 중소 제조 AI 전환(AX) 가속화 3개년 추진계획(2027~2029) 회의 안건"
+fonts:
+  - { name: Pretendard, license: OFL-1.1, url: "https://github.com/orioncactus/pretendard" }
+  - { name: Noto Serif KR, license: OFL-1.1, url: "https://fonts.google.com/noto/specimen/Noto+Serif+KR", use: "로마숫자 전시용(간지·순서)만" }
+font_substitutions:
+  - "원본 폴백 Noto Sans KR · Malgun Gothic → 제거(Pretendard 단일)"
+  - "로마숫자 표시: Pretendard Ⅰ(막대처럼 보임) → Noto Serif KR Light 라틴 I·II·III"
+qa: {check_pack: pass, powerpoint_open: pass, visual_review: pass}

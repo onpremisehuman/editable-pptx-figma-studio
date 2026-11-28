@@ -7,3 +7,6 @@ coverage/
 *.log
 *.tmp
 *.bak
+
+# Design Diversity templates: fetched from upstream, not redistributed here
+assets/design-library/design-diversity/*/template.pptx

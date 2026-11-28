@@ -1,0 +1,75 @@
+slug: ppt-msit-ai-three-powers
+display_name: 과기정통부 정통 정부 라이트
+track: ppt
+family: korea-gov-navy-ribbon
+category: premium
+reference_mode: exact_document
+source_pdf: _workspace/premium10v2/pdf/msit.pdf
+source_sha256: 5dfd70e1c370c0c2fa3a4ef364d17c38b6f074f61bceed83a987efa31ad67a3f
+source_pages: 9
+spec_version: v5
+version: v5
+based_on: v3 mirror (원본 9p PNG 정독 + p-10 확장) → v5 네이티브 템플릿 19장
+summary: "과학기술 부처 AI 국가전략 업무계획 발표자료를 그대로 옮긴 미러 템플릿. 옅은 하늘색 배경, 네이비 2줄 '~하겠습니다' 제목, 하단 네이비 '상반기 핵심과제' 리본, 블루→퍼플로 이어진 3대 전략 원, 방사형 거버넌스 다이어그램까지 원본 문법을 가상 기관 '디지털과학부'로 바꿔 담았다. 네이티브 .pptx 템플릿 19장 포함."
+axes:
+  color: light-navy-pale-blue
+  type: pretendard-balanced
+  layout: asymmetric-2col-with-ribbon
+  space: balanced
+  motion: none
+template: template.pptx
+template_slides: 19
+fonts:
+  - { name: Pretendard, license: OFL-1.1, url: "https://github.com/orioncactus/pretendard" }
+substitutions:
+  institution: "과학기술정보통신부 → 가상 기관 '디지털과학부'(정부 상징·엠블럼·로고 미사용, 일반 원형 표식으로 대체)"
+  ministries: "방사형 협업 부처 8곳 → 가상 명칭(재정기획처·중소혁신처·국가안보처·기후에너지처·국토인프라처·산업통상처·우주항공원·교육인재처)"
+  programs: "원본 사업명 전부 미사용 — 가상 사업(공공 AI 모델 3종, 4개 권역 AI 거점, 난제 도전 과제, 소형 발사체 한빛호, 공동 연구단 등)으로 새로 구성"
+  slogans: "공식 슬로건과 그 문형('X로 여는 Y') 미사용 — 표지 '연구의 발견이 / 매일의 기술이 되도록', 3대 전략 '발견이 일상이 되는 해'"
+  sentences: "원본 정책 문장 전부 새 가상 문장으로 재작성('~하겠습니다' 2줄 형식·길이만 유지, fidelity F7 수리 2026-11-28)"
+  photos: "p-7 발사체 사진 → 하늘색 그라디언트 이미지 슬롯 + 캡션 칩 / p-9 인물 실루엣 사진 → 옅은 원형 글로우"
+  fonts: "원본 정부 고딕 계열 제목체 → Pretendard Black·ExtraBold, 본문 → Pretendard"
+  numbers: "모든 수치는 가상 데이터(원본 수치 미사용)"
+chart_policy: "원본 차트 문법(평면 막대, 축·격자 없음, 옅은 블루 + 강조 1개, 증가 화살표)만 사용. 원본 팩이 금지한 적층·도넛·라인은 쓰지 않아 차트 유형은 세로·가로 막대 2종(인스턴스 6개)."
+page_mirror_plan_summary: "v3 미러 슬롯 10개 = s01 cover(p-1) · s03 review-3col(p-2) · s05 three-strategies(p-3) · s07 asym-ai-focus(p-4) · s08 stacked-boxes-flow(p-5) · s11 grid-2x2-3col(p-6) · s12 split-image-slot(p-7) · s13 row-header-matrix(p-8) · s15 radial-governance(p-9) · s18 closing-roadmap(v3 p-10). 같은 문법 확장 9장 = 목차·약속 문장·전략 간지 3·AI 예산 히어로 막대·협업 과제표·재원 투자 막대·뒤표지."
+pages:
+- { id: cover, kind: cover, mirrors: p-1 }
+- { id: contents, kind: agenda, mirrors: extension }
+- { id: review-3col, kind: agenda, mirrors: p-2 }
+- { id: statement, kind: key-message, mirrors: extension }
+- { id: three-strategies, kind: section, mirrors: p-3 }
+- { id: divider-strategy-01, kind: section, mirrors: extension }
+- { id: asym-ai-focus, kind: key-message, mirrors: p-4 }
+- { id: stacked-boxes-flow, kind: diagram, mirrors: p-5 }
+- { id: hero-bar-chart, kind: chart, mirrors: extension }
+- { id: divider-strategy-02, kind: section, mirrors: extension }
+- { id: grid-2x2-3col, kind: diagram, mirrors: p-6 }
+- { id: split-image-slot, kind: cards, mirrors: p-7 }
+- { id: row-header-matrix, kind: comparison, mirrors: p-8 }
+- { id: divider-strategy-03, kind: section, mirrors: extension }
+- { id: radial-governance, kind: narrative, mirrors: p-9 }
+- { id: task-table, kind: table, mirrors: extension }
+- { id: investment-bars, kind: chart, mirrors: extension }
+- { id: closing-roadmap, kind: closing, mirrors: "v3 p-10" }
+- { id: back-cover, kind: closing, mirrors: extension }
+signature_motifs:
+- 하단 네이비 #002060 리본 + '상반기 핵심과제' 흰 라벨 + 핵심과제 3개
+- 좌상단 'NN ─ 섹션명' 인디케이터(#4F99F1)
+- 로열 #0F41BD 사각 탭 + 오른쪽 0.75pt 브래킷 선
+- 블루→퍼플(#2366D9·#4369EE·#4857D6)로 목이 이어진 3대 전략 원
+- 방사형 허브-스포크 거버넌스(중앙 하단 반원 + 허브 2 + 위성 10 + 0.75pt #C5D3E2 직선)
+- 비대칭 2-컬럼(좌 60~70% + 우 30~40%)
+sources:
+- title: 과학기술정보통신부 2026년도 업무계획 (별첨2 발표자료)
+  url: https://www.korea.kr/common/download.do?fileId=198298096
+  type: official
+- title: 대한민국 정책브리핑 — 과기정통부 2026 업무계획 발표
+  url: https://www.korea.kr/briefing/policyBriefingView.do?newsId=156734887
+  type: official
+- title: KRDS — 디지털플랫폼정부 디자인시스템 (한글 폰트·접근성 기준)
+  url: https://www.krds.go.kr/
+  type: official
+license: 원자산은 각 출처 라이선스를 따름. 본 팩이 배포하는 것은 디자인 명세·토큰·가상 콘텐츠 템플릿이며 원자산 사본이 아님. 부처 로고·심볼·엠블럼·사진·공식 슬로건은 사용하지 않는다.
+source_depth: full
+status: pass
+qa: {check_pack: pass, powerpoint_open: pass, visual_review: pass, fidelity: pass, fidelity_score: 26, verdicts_ref: "_workspace/renewal_v5/_fidelity/verdicts.json"}

@@ -143,6 +143,17 @@ Figma 제작은 **로컬 Figwright MCP를 기본 경로**로 사용하고, 사�
 
 공공느낌, 정책·기관장 보고형, 편집 디자인형, 기술·데이터 보고형, 교육 슬라이드형, 시민 홍보형, 사진 중심형, 3D·아이소메트릭형, 카드뉴스형을 목적에 맞게 선택합니다.
 
+### 외부 디자인 팩: Design Diversity 60종
+
+[Design Diversity](https://design-diversity.vercel.app/)의 PPT 디자인 팩 60종을 원본 그대로 함께 둡니다. 팩마다 디자인 명세, 토큰, 편집 가능한 네이티브 `template.pptx`(20장 안팎)가 있습니다.
+
+- 원작자: Design Diversity contributors (GitHub [epoko77-ai/design-diversity](https://github.com/epoko77-ai/design-diversity))
+- 라이선스: MIT. 원문은 `references/design-library/design-diversity/LICENSE`에 있습니다.
+- 가져온 판: 커밋 `a9c6336` (2026-11-28). 내용은 고치지 않았습니다.
+- `template.pptx`는 이 저장소에 넣지 않았습니다. `python scripts/fetch_design_diversity_templates.py`를 실행하면 원본 저장소에서 받아 해시를 확인합니다.
+- 목록과 사용 규칙: `references/design-library/design-diversity/INDEX.md`
+- 팩이 지정한 폰트(Pretendard 등 무료 폰트)를 먼저 설치해야 템플릿이 원본대로 보입니다.
+
 ## 장점과 단점
 
 | 구분 | 내용                                                                       |

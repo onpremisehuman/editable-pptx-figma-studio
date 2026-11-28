@@ -1,0 +1,20 @@
+slug: ppt-dark-tech
+display_name: 다크모드 테크
+track: ppt
+family: dark-tech
+summary: AI 인프라·개발자 플랫폼 기술 발표 — 차콜 마스터, 시안·바이올렛 두 강조색, Geist Mono 라벨. 시그니처 '트레이스 스팬 레일'(실척 스팬 계단)이 표지·TL;DR·간지(발표 전체 트레이스)·인용·마무리(GA 선 수렴)에 변주된다. 250pt 숫자·320pt 간지 번호의 포스터급 장, 시안 색면 간지와 라이트 인용으로 리듬을 준다. 코드 블록·diff·트레이스 워터폴·아키텍처·벤치마크 차트 문법. 네이티브 .pptx 템플릿 20장 포함.
+axes: { color: dark, type: mono, layout: asymmetric, space: balanced, motion: snappy }
+sources:
+  - { title: "Material 3 — Styles", url: "https://m3.material.io/styles", type: official }
+  - { title: "Nat — Brutalist Design Principles", url: "https://nat.io/blog/brutalist-design-principles", type: article }
+license: "원자산은 각 출처 라이선스를 따름. 본 팩이 배포하는 것은 디자인 명세·토큰이며 원자산 사본이 아님."
+source_depth: full
+status: pass
+spec_version: v5
+template: template.pptx
+template_slides: 20
+fonts:
+  - { name: Geist, license: OFL-1.1, url: "https://github.com/vercel/geist-font", replaces: "Space Grotesk" }
+  - { name: Geist Mono, license: OFL-1.1, url: "https://github.com/vercel/geist-font", replaces: "JetBrains Mono" }
+  - { name: Pretendard, license: OFL-1.1, url: "https://github.com/orioncactus/pretendard", role: "한글(ea) 전 런" }
+qa: {check_pack: pass, powerpoint_open: pass, visual_review: pass}

@@ -44,6 +44,7 @@ Read [design-library/INDEX.md](references/design-library/INDEX.md) when the user
 - Read [government-work-report/DESIGN.md](references/government-work-report/DESIGN.md) for dense public-sector work reports and executive briefing pages.
 - Read [user-ppt-style.md](references/user-ppt-style.md) when the user says `내 스타일` or references their prior PowerPoint work.
 - Read [slide-layout-library.md](references/slide-layout-library.md) when the information relationship or layout family is undecided.
+- Read [design-diversity/INDEX.md](references/design-library/design-diversity/INDEX.md) when the user wants a wider choice of deck styles, names a Design Diversity pack, or a ready native `template.pptx` fits the job. These 60 packs are third-party work by Design Diversity contributors (`epoko77-ai/design-diversity`, MIT); keep the attribution, and follow that index for the pack fonts, which are the one exception to the fallback rule below.
 
 When the user points to their own reference decks (`내 스타일`, a named deck, an archive), render and measure the originals before building; see `references/workflow.md` section 3-1. Verified HTML reproductions of the public work report, humanities editorial, and user PPT styles live in `assets/style-references/malthus-ai-html/`.
 
